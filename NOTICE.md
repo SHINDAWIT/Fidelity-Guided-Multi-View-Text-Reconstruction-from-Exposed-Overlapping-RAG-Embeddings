@@ -1,6 +1,6 @@
 # Camera-ready release scope
 
-The current manuscript and source are v20 in `paper/`. `replay/releases/` now publishes cached-token follow-up/control bundles; local_rc filenames are retained artifact identities, not a claim that these published files remain private. Dataset/model and dependency rights remain with their respective providers. This release does not add a new license to third-party materials. Historical local validation reports predate public upload.
+The current manuscript and source are v21 in `paper/`. `replay/releases/` now publishes cached-token follow-up/control bundles; local_rc filenames are retained artifact identities, not a claim that these published files remain private. Dataset/model and dependency rights remain with their respective providers. This release does not add a new license to third-party materials. Historical local validation reports predate public upload.
 
 # 자료 범위와 출처
 

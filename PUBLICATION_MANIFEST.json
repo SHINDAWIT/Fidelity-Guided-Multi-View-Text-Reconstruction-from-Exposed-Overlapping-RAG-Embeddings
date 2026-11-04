@@ -1,7 +1,7 @@
 {
-  "schema": "icisc-publication-manifest-v2",
+  "schema": "icisc-publication-manifest-v3",
   "date": "2026-11-04",
-  "scope": "Camera-ready v20, frozen primary results, controls, known-public-input exclusion records, and cached-token replay bundles; original60 full sequence bundle not included.",
+  "scope": "Camera-ready v21, original60 cached-token sequence replay, 400-passage follow-up replay, additional controls and known-public-input exclusion analyses. Fresh embedding/inversion and model weights are not bundled.",
   "files": [
     {
       "path": ".gitignore",
@@ -11,17 +11,17 @@
     {
       "path": "NOTICE.md",
       "bytes": 2208,
-      "sha256": "ad25e64dd101e3d863d0b3b05c2543b034be53603e8f0d825f381e686c85c258"
+      "sha256": "ffd1ebd2cca574122e53b7cec71ec1839b8e62964e83a3342520edb93243dca7"
     },
     {
       "path": "README.en.md",
-      "bytes": 5049,
-      "sha256": "0e5287ea119a7222564c807e2b7c64e57e0fc8bcceb2c86ef2b9f0ae10423081"
+      "bytes": 5047,
+      "sha256": "3df9c7f051f2dc803efdca4843db84bbf0f0bb93e344e7958b0051e518d6438b"
     },
     {
       "path": "README.md",
-      "bytes": 7289,
-      "sha256": "9a42b17fd17028a583c086de676e34414298c8955703edfae4c9666c1cbb96a7"
+      "bytes": 7287,
+      "sha256": "04ab1e731f9139efb38c864fe2691424af65331c230a9cb15427f4af83b271bc"
     },
     {
       "path": "SOURCE_MANIFEST.json",
@@ -102,6 +102,16 @@
       "path": "paper/ICISC_2026_paper_52_camera_ready_v20_source.zip",
       "bytes": 209294,
       "sha256": "d96464b62505024a8413db40bb05ac80cec7655d5b980045e631290878bca7d0"
+    },
+    {
+      "path": "paper/ICISC_2026_paper_52_camera_ready_v21.pdf",
+      "bytes": 595508,
+      "sha256": "cc9d3c62995c666cdbaba5c9e2cfb462391f27d804be7fee65ec64affd4327e6"
+    },
+    {
+      "path": "paper/ICISC_2026_paper_52_camera_ready_v21_source.zip",
+      "bytes": 209178,
+      "sha256": "8fe219d4c22e2b52383794354dfc1b40ff634027ff3b5fe941579b7074b12030"
     },
     {
       "path": "paper/ICISC_2026_paper__52.pdf",
@@ -294,6 +304,11 @@
       "sha256": "30f0087c515f928dc5d1fdbf48b91b67e05fd929b8362b8ad2c5beb76d73c7ee"
     },
     {
+      "path": "replay/releases/ICISC_2026_original60_cached_replay.zip",
+      "bytes": 1008656,
+      "sha256": "49f50e479a69470f062d98257cf9d4d9eb75c434ac4ceee32ca61c7b037be677"
+    },
+    {
       "path": "replay/releases/ICISC_2026_replay_delivery_full_local_rc.zip",
       "bytes": 2453417,
       "sha256": "c0eacc2345966cae76eb97f808c404fcf906aadd4a4ecd851bef7a1a5c3457a8"
@@ -305,8 +320,8 @@
     },
     {
       "path": "replay/releases/README.md",
-      "bytes": 2633,
-      "sha256": "8b3f29232f9c9153ca7210e177875dfc428c2b42fbb480837fac7665522cacb9"
+      "bytes": 2945,
+      "sha256": "eaf725e2331754acf0ef2ac37b8d6aab07c7271acbf486b78eb57036256f26cb"
     },
     {
       "path": "replay/releases/historical_local_validation.json",
