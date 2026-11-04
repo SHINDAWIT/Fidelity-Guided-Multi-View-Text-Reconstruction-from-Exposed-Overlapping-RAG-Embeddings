@@ -1,0 +1,3 @@
+dataset,documents,reference_tokens,g30_token_recovery,no_token_recovery,difference_pp,bonferroni_ci_low_pp,bonferroni_ci_high_pp,wins,ties,losses,g30_exact_documents,no_exact_documents,g30_mean_prediction_length,no_mean_prediction_length
+nq,200,30200,0.9665894039735099,0.9670529801324503,-0.04635761589403966,-0.9370860927152314,0.8311258278145693,51,103,46,119,121,150.97,150.83
+msmarco,200,30200,0.816158940397351,0.822317880794702,-0.6158940397351,-1.9834437086092718,0.7814569536423835,82,21,97,25,24,150.58,150.245

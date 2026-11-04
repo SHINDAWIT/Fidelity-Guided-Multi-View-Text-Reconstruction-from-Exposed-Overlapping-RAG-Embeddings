@@ -1,74 +1,82 @@
 # 실험 조건과 결과 해석
 
-[처음으로](../README.md) · [논문 PDF](../paper/ICISC_2026_paper__52.pdf) · [JSON](../results/summary.json) · [CSV](../results/summary.csv)
+[처음으로](../README.md) · [v10 논문](../paper/ICISC_2026_revised_v10.pdf) · [새 결과](../results/icisc2026_revision_v10/) · [replay](../replay/new400/README.md)
 
-## 공통 조건
+## 새 400구간 확인 실험
 
 | 항목 | 조건 |
 | --- | --- |
-| 자료 | BEIR로 배포된 Natural Questions, 영어 |
-| 평가 구간 | 토큰화 안정 조건을 통과한 최종 60개 구간 |
-| 정답 범위 | 구간당 136개 위치, 합계 8,160개 토큰 위치 |
-| 중첩 입력 | 내용 토큰 31+EOS=32 위치, stride 15, overlap 16 |
-| 관측 수 | 구간당 8개 중첩 view |
-| 모델 | GTR-T5-base 및 공개 GTR/NQ Vec2Text inverter/corrector |
-| 추론 조건 | 50 correction steps, sequence-beam width 8, view별 Top-1 |
-| 결합 입력 | 복원 결과·기존 점수·알려진 순서/geometry |
-| 정답 사용 | 입력 안정성 검증 및 사후 평가·진단 |
+| 자료 | pinned BEIR Natural Questions 200개, MS MARCO 200개 |
+| 평가 단위 | 문서별 source151 한 구간, corpus별 30,200 reference positions |
+| 정책 | G15: 9 vectors, G20: 7 vectors, NO: 5 vectors |
+| 모델 | GTR-T5-base + 공개 GTR/NQ Vec2Text inverter/corrector |
+| 추론 | FP32, correction 50, sequence-beam 8, target batch 1 |
+| 생성 | 6,800 unique candidates, 실패 0 |
+| 조립 | 3,600 method-document outputs |
+| 주 분석 | 문서/component paired bootstrap 100,000회, 12개 Bonferroni family |
 
-여기서 “8개 복원 결과”는 서로 다른 중첩 입력의 Top-1을 뜻합니다. 한 입력의 beam 후보 8개를 뜻하지 않습니다.
+표본·source start·모델 recipe·12개 비교는 새 inversion 결과를 보기 전에 고정했습니다. 표본 선정은 source-only 조건을 사용했고 reconstruction 품질로 문서나 시작점을 고르지 않았습니다. 이 동결은 checkpoint 학습자료와의 비중복을 인증하지 않습니다.
 
-## 네 가지 결합 출력
+### 토큰 복원율
 
-논문 Table 4(PDF 15쪽) 및 저장된 기존 집계 요약에서 가져온 값입니다.
+| corpus / geometry | FC–F | FC–R | Center | FC–L | NO |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| NQ / G15 | **98.19%** | 96.26% | 95.73% | 96.02% | 96.71% |
+| NQ / G20 | **96.98%** | 96.23% | 95.99% | 96.20% | 96.71% |
+| MS MARCO / G15 | **86.69%** | 81.76% | 79.22% | 79.01% | 82.23% |
+| MS MARCO / G20 | **84.21%** | 81.91% | 80.72% | 80.41% | 82.23% |
 
-| 방식 | matches / 8,160 | 복원율 | 치환 S | 삽입 I | 삭제 D | 총 편집량 E | 완전일치 구간 / 60 |
+FC–F, FC–R, Center, FC–L은 같은 저장 후보를 재사용합니다. 좌표·crop·null·동률 처리를 고정하고 overlap 위치의 owner만 바꿉니다.
+
+### 사전 지정 12개 비교
+
+FC–F−FC–R과 FC–F−Center의 8개 비교는 모두 양의 보정 신뢰구간을 가집니다. FC–F−NO 네 비교 중 세 개가 양수이고 NQ/G20은 미확정입니다.
+
+| corpus / geometry | 비교 | 차이(%p) | 보정 CI(%p) |
+| --- | --- | ---: | --- |
+| NQ / G15 | FC–F−FC–R | +1.9238 | [1.3311, 2.5861] |
+| NQ / G20 | FC–F−FC–R | +0.7483 | [0.4437, 1.0927] |
+| MS MARCO / G15 | FC–F−FC–R | +4.9272 | [3.9437, 5.9338] |
+| MS MARCO / G20 | FC–F−FC–R | +2.2914 | [1.5795, 3.0331] |
+| NQ / G20 | FC–F−NO | +0.2748 | [−0.7384, 1.3411] |
+
+전체 12개 값은 공개 결과 파일과 v10 Table 4에 있습니다. 신뢰구간이 0을 포함하는 결과도 계획대로 유지했습니다.
+
+### 불완전한 두 window의 disagreement
+
+both-imperfect stratum의 owner accuracy는 58.06–78.83%, exactly-one-correct token selection은 67.24–75.79%였습니다. NQ/G20 owner accuracy는 58.06%, pointwise 95% CI [40.00,74.07]로 0.5 초과를 확립하지 못했습니다. 이 진단은 primary family와 별도이며 fidelity가 항상 올바른 owner를 고른다는 주장을 뒷받침하지 않습니다.
+
+## RTX 5090 runtime
+
+두 corpus queue는 각각 RTX 5090 32GB 한 대에서 실행됐습니다.
+
+| queue | records / failures | wall time | mean sec/record |
+| --- | ---: | ---: | ---: |
+| NQ | 3,400 / 0 | 12.7994 h | 13.5474 |
+| MS MARCO | 3,400 / 0 | 12.2849 h | 13.0015 |
+
+두 queue는 병렬로 실행됐고 earliest start부터 마지막 생성 완료까지 12시간 49분 10초였습니다. per-record telemetry 합계와 wall time은 billing GPU-hours가 아닙니다. 기존 GB10 기록과 cohort·window mixture·hardware count가 달라 통제된 speedup으로 해석하지 않습니다.
+
+## 동일 vector 수 G30 사후 진단
+
+G30과 NO를 각각 5 vectors·5 inversion calls로 비교했을 때 NQ는 −0.0464%p, MS MARCO는 −0.6159%p였고 두 보정 구간 모두 0을 포함했습니다. G30은 155 token instances, NO는 151을 관측하며 tail과 decoder work도 달라 equal-information/equal-compute 실험은 아닙니다. 이 두 비교는 사후 family이며 primary 12개에 합치지 않습니다.
+
+## 역사적 60구간 분석
+
+| 방법 | matches / 8,160 | 복원율 | S | I | D | edits | exact / 60 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | FC–L | 7,823 | 95.87% | 243 | 78 | 94 | 415 | 26 |
 | FC–F | 8,045 | 98.59% | 79 | 22 | 36 | 137 | 38 |
 | CP–L | 7,861 | 96.34% | 228 | 84 | 71 | 383 | 26 |
 | CP–F | 8,061 | 98.79% | 70 | 41 | 29 | 140 | 35 |
 
-FC는 고정 좌표 방식, L은 낮은 index 우선, F는 해당 view의 기존 점수 기반 선택입니다. CP–L은 원래 인접 후보쌍, CP–F는 누적 출력과 다음 후보를 경계 입력으로 사용합니다.
+FC–L−FC–F ownership 비교는 같은 최종 60구간에 대한 사후 분석입니다. CP–F는 FC–F보다 recovery가 조금 높지만 insertion, total edit, exact span에서 일관된 우위를 보이지 않습니다. 이 역사적 분석은 새 400구간 primary family와 분리합니다.
 
-## 무엇의 효과를 비교했는가
+## 해석 한계
 
-### FC–L → FC–F: 선택 규칙만 변경
-
-같은 8개 복원 결과, 좌표·clipping·빈 위치·길이·동률 규칙을 유지했습니다.
-
-```text
-복원율 차이 = (8,045 − 7,823) / 8,160 × 100 = +2.720588%p
-총 편집량 차이 = 137 − 415 = −278개
-```
-
-동일 최종 60개 표본에 대해 나중에 추가한 **사후 탐색 분석**입니다. 같은 고정 출력에서 규칙을 바꾼 결과이며 새로운 독립 평가나 실제 배포 환경의 인과 효과로 해석하지 않습니다.
-
-### FC–F → CP–F: 전체 방식과 상충관계
-
-matches는 +16개(+0.196078%p)지만 삽입은 +19개, 총 편집량은 +3개입니다. 구간 완전일치는 38/60→35/60으로 감소했습니다. 경계 추정·길이 처리도 함께 달라져 정렬만의 독립 효과가 아닙니다.
-
-### 다른 비교와의 구분
-
-CP–F 대 CP–L은 owner와 왼쪽 경계 입력이 함께 달라지는 전체 방식 비교입니다. 원래 고정된 주 비교인 overlap/no-overlap도 8개 대 5개 벡터, 관측 중복과 입력 구성이 달라져 동일 예산의 overlap 효과가 아닙니다. 이 결과들을 FC의 +2.72%p와 합산하지 않습니다.
-
-## 지표의 뜻
-
-M=정확히 맞춘 정답 위치, N=정답 위치, S=치환, I=삽입, D=삭제로 두면 다음 관계가 성립합니다.
-
-```text
-복원율 = M / N
-M + S + D = N
-총 편집량 E = S + I + D
-출력 길이 = M + S + I
-```
-
-단위 비용 Levenshtein 정렬의 결정적 traceback으로 대응을 정합니다. 복원율은 삽입을 직접 벌점화하지 않아 다른 오류 지표를 함께 확인해야 합니다. 구간 완전일치는 선택된 136-token 구간에 대한 값이며 전체 원문 문서의 완전 복원율과 다릅니다.
-
-## 한계
-
-- 원고는 길이 적합 문서 369개 중 210개가 안정 조건을 만족했다고 보고합니다. 이 통제된 부분집합의 결과를 모든 NQ 문서나 불안정 입력으로 확장하지 않습니다.
-- assembly 평가에서 보류한 구간이라는 사실이 Vec2Text 학습 자료와의 비중복을 뜻하지 않습니다. 학습 자료 포함 여부는 미확인입니다.
-- 정답 원문을 쓰는 selector·oracle·경계 진단은 실제 원문 미참조 결합 출력과 구분합니다.
-- 다른 encoder·언어·geometry·실서비스에 적용하려면 추가 평가가 필요합니다.
-- 공개 수치는 논문과 저장된 집계 요약을 기준으로 정리했습니다. 검산 명령은 집계 산술과 파일 일관성을 검사합니다.
+- 다른 encoder–inverter pair에서의 재현은 완료되지 않았습니다.
+- historical inverter checkpoint의 실제 training membership은 알 수 없습니다.
+- tokenizer filter 탈락 159개 전체와 overflow 92개의 reconstruction 성능은 평가하지 않았습니다.
+- G15/G20/NO 비교는 vector 수와 관측량이 달라 overlap의 순수한 동일 예산 효과가 아닙니다.
+- 약한 공격자 조건, unknown encoder/geometry, 상용 RAG 시스템은 실증하지 않았습니다.
+- 공개 checkout은 evaluator·설정·기대 집계를 제공하고 sequence payload는 포함하지 않습니다. 별도 local full bundle replay는 조립·평가 parity를 확인하며 inversion을 재실행하지 않습니다.

@@ -1,0 +1,12 @@
+{
+  "aggregate_csv_sha256": "2f4eb0888f7610c4a2bec3aa92d593c1b6de1df849524ec256f27a536c26a0b1",
+  "csv_change": "CRLF normalized to LF; parsed cells unchanged.",
+  "hardcase_cells": 4,
+  "new_gpu_inference_performed_by_publication_update": false,
+  "primary_contrasts": 12,
+  "schema": "icisc-public-result-provenance-v1",
+  "sealed_aggregate_csv_sha256": "9b99f12c8d8679cdaff10790c1811d094a223193888e3f27d35145a7a194ad91",
+  "sealed_evaluation_sha256": "62b0836fb613294fa27020d9b44c943c1feba927c60fb61cebddc01d950ca31f",
+  "source_selection_count": 400,
+  "v10_pdf_sha256": "4619788ba17a9b56e299e81509d8dc8ce9934f9570063d63194a2b2d47ffe2d8"
+}

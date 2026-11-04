@@ -1,31 +1,36 @@
-# 중첩 임베딩 복원 결과의 선택·결합과 변경 영향 검증
+# 중첩 임베딩 복원 결과의 fidelity 기반 선택과 검증
 
-**논문 제목:** Fidelity-Guided Multi-View Text Reconstruction from Exposed Overlapping RAG Embeddings
+**논문:** *Fidelity-Guided Multi-View Text Reconstruction from Exposed Overlapping RAG Embeddings*
 
-**논문:** ICISC 2026 투고·심사 중(2026-10-18 기준)
+**상태:** ICISC 2026 채택
 
-### 해결하려던 문제
+## 해결한 문제
 
-노출된 중첩 RAG 임베딩을 기존 모델로 각각 역복원하면 같은 원문 부분에 여러 출력이 생기지만, 삽입·삭제 오류로 위치가 어긋나 단순 연결 시 중복과 경계 오류가 발생했습니다. 이 연구에서는 기존 모델의 여러 출력 중 어떤 결과를 선택하고 어떻게 결합할지 다뤘습니다.
+서로 겹치는 RAG chunk의 임베딩을 각각 역복원하면 동일한 원문 영역에 여러 불완전한 출력이 생깁니다. 이 연구는 각 복원 전체의 embedding fidelity를 이용해 중첩 영역의 owner를 선택하고, 실제 조립 출력에서 고정 오른쪽·중앙 접합·고정 왼쪽과 비교했습니다.
 
-### 담당 업무
+## 담당 범위
 
-연구를 직접 수행하며 기존 Vec2Text의 입력·추론 구조를 확인하고, 복원 결과의 선택·결합과 비교 평가를 다뤘습니다. 입력 표현 차이와 복원 오류를 구분하고, 결합 규칙 변경이 복원율과 오류 유형에 미치는 영향을 분석했습니다. 공개 사전학습 모델의 후보 생성·교정과 기존 임베딩 일치도 점수를 활용했으며, 프로젝트에 추가된 입력 검증·결합·평가 처리를 중심으로 연구했습니다.
+- token slice, 독립 재토큰화, EOS/PAD, 입력 길이의 계약 검증
+- null·crop·tie·triple coverage를 포함한 고정 좌표 assembly
+- progressive correspondence와 fixed-owner control의 분리
+- source-token recovery, S/I/D, normalized edit, exact-span 평가
+- 사전 동결한 표본·분석과 post-hoc 진단의 구분
+- run identity, completion seal, replay를 통한 결과 검증
 
-### 핵심 분석·구현 사례
+## 새 확인 실험
 
-- **입력 조건 검증:** 전체 문서의 token slice와 해당 문자열을 독립적으로 다시 토큰화한 결과가 달라지면, 입력 변화와 복원 오류가 섞이는 문제를 분석했습니다. 프로젝트의 검증 구조에서는 두 결과의 토큰 ID 일치 여부와 31개 내용 토큰+종료 토큰(EOS)이 모델의 32개 입력 위치를 충족하는지 검사했습니다. 조건을 통과한 입력을 선별해 평가 범위를 통제했습니다.
-- **중첩 결과 선택·결합:** 프로젝트의 추가 결합 로직을 바탕으로, 고정 좌표에서 앞쪽 출력을 우선하는 규칙과 기존 cosine 점수가 높은 출력을 선택하는 규칙을 비교했습니다. 동률·세 구간이 겹치는 위치는 앞쪽 출력을 택하고, 선택한 짧은 출력의 빈 위치는 생략하는 조건을 유지했습니다. 위치 어긋남에 대응하는 누적 출력 끝부분과 다음 출력 앞부분의 편집 거리 정렬형 결합도 비교했습니다.
-- **변경 영향 검증:** 복원율과 삽입·삭제·치환·총 편집량·구간 완전일치를 분리해 검토했습니다. 결합에는 복원 결과·점수·알려진 구간 배치만 사용했고, 정답 원문을 사용하는 사후 평가·진단과 구분했습니다.
+NQ 200개와 MS MARCO 200개의 별도 source151 구간에서 G15/G20/no-overlap을 평가했습니다. correction 50·beam 8 조건에서 6,800개의 후보와 3,600개의 조립 출력을 완성했고 실패는 없었습니다.
 
-### 대표 결과와 해석 범위
+FC–F의 복원율은 NQ G15/G20에서 98.19%/96.98%, MS MARCO에서 86.69%/84.21%였습니다. 같은 후보를 사용하는 FC–R보다 +0.7483~+4.9272%p, Center보다 +0.9901~+7.4768%p 높았으며 이 8개 비교의 보정 구간은 모두 양수였습니다. 전체 12개 사전 지정 비교 중 11개가 양수였고 NQ/G20의 no-overlap 대비 차이는 미확정이었습니다.
 
-Natural Questions의 동일한 60개 평가 구간에서 구간당 136개, 총 8,160개 정답 토큰 위치를 평가했습니다. 구간마다 같은 8개 복원 결과와 고정 좌표·길이 처리를 유지하고 선택 규칙만 바꿨을 때, **복원율 95.87%→98.59%(+2.72%p), 총 편집량 415→137개**를 확인했습니다. 정확히 복원한 정답 위치는 222개 증가했습니다.
+두 RTX 5090 queue는 각각 3,400건을 처리했습니다. 병렬 실행의 earliest start부터 마지막 생성 완료까지 12시간 49분 10초였습니다.
 
-정렬형 결합은 고정 좌표 방식보다 16개 위치를 더 복원했지만, 삽입은 22→41개, 총 편집량은 137→140개로 늘고 완전일치 구간은 38/60→35/60으로 줄어 상충관계를 확인했습니다. 이 비교는 경계 추정·길이 처리도 달라지는 전체 방식 비교로 해석했습니다.
+## 역사적 분석과 상충관계
 
-선택 규칙 비교는 동일 표본의 사후 탐색 분석이며, 복원율은 문서 전체 완전 복원율과 구분했습니다. 결과는 특정 GTR/Vec2Text 모델과 토큰화가 안정적인 영어 구간에 한정해 해석했습니다.
+기존 NQ60 분석에서 FC–F는 FC–L보다 222개의 reference position을 더 복원해 95.87%에서 98.59%로 증가했고 total edit는 415에서 137로 줄었습니다. 이 비교는 동일 역사적 표본의 사후 분석입니다.
 
-### 사용 기술
+CP–F는 FC–F보다 recovery가 16개 높았지만 insertion과 total edit가 늘고 exact span은 감소했습니다. 결과를 하나의 점수로 축약하지 않고 복원율과 sequence error를 함께 보고했습니다.
 
-Python(입력·결합·평가), Vec2Text(기존 역복원), PyTorch 기반 GPU 추론(CUDA 환경), Transformers·tokenizers(토큰화·입력 검증), Hugging Face datasets(평가 자료 로드), NumPy·YAML·JSON(배열·설정·결과 관리), Linux(실험 실행 환경)를 사용했습니다.
+## 현재 경계
+
+다른 encoder–inverter, checkpoint training disjointness, filter 탈락 159개 전체 성능, weak-access commercial attack, matched prior-work numeric baseline은 여전히 검증 범위 밖입니다. 공개본은 evaluator·설정·기대 집계를 제공하며 benchmark sequence payload는 재배포하지 않습니다. 별도 local full bundle을 사용한 replay는 통과했지만 inversion 자체를 다시 실행하지 않습니다.

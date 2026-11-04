@@ -1,0 +1,70 @@
+{
+  "corpora": {
+    "msmarco": 200,
+    "nq": 200
+  },
+  "cost": {
+    "documents": 400,
+    "failed_records": 0,
+    "generation_timing_records": 6800,
+    "logical_policy_aliases": 8400,
+    "policy_candidate_counts_per_document": {
+      "G15": 9,
+      "G20": 7,
+      "NO": 5
+    },
+    "same_candidates_reused_across_fc_policies": true,
+    "successful_records": 6800,
+    "summed_generation_seconds": 90265.9506453867,
+    "unique_generation_records": 6800
+  },
+  "coverage": {
+    "complete_method_documents": 3600,
+    "correction_scopes": {
+      "50": "all"
+    },
+    "expected_method_documents": 3600,
+    "expected_unique_records": 6800,
+    "observed_unique_records": 6800
+  },
+  "date": "2026-11-04",
+  "g30_diagnostic": {
+    "analysis": "post-hoc CPU supplement on saved c50 candidates",
+    "bootstrap_draws": 100000,
+    "family_size": 2,
+    "g30_token_instances": 155,
+    "inversion_calls_per_policy": 5,
+    "no_token_instances": 151,
+    "positive_advantage_or_equivalence_established": false,
+    "vectors_per_policy": 5
+  },
+  "generation": {
+    "beam_width": 8,
+    "correction_steps": 50,
+    "corrector": "jxm/gtr__nq__32__correct",
+    "dtype": "float32",
+    "encoder": "sentence-transformers/gtr-t5-base",
+    "inverter": "jxm/gtr__nq__32",
+    "maximum_model_positions": 32,
+    "targets_per_call": 1
+  },
+  "limitations": [
+    "One matched GTR/Vec2Text encoder-inverter pair.",
+    "Checkpoint training membership/disjointness is unknown.",
+    "Source-only, strict tokenization-stable conditional sample; not a random sample of each full corpus.",
+    "G15/G20/NO use 9/7/5 vectors; these are complete-policy comparisons, not an equal-budget causal overlap effect.",
+    "Historical filter rejects and all overflow cases are not fully evaluated.",
+    "Separate H100 and new MiniLM results are not included."
+  ],
+  "manuscript": "paper/ICISC_2026_revised_v10.pdf",
+  "primary_family": {
+    "bonferroni_alpha": 0.05,
+    "bootstrap_draws": 100000,
+    "contrasts": 12,
+    "inconclusive": "nq/G20/fc_f_minus_no_concat",
+    "positive_intervals": 11
+  },
+  "schema": "icisc-public-v10-study-v1",
+  "source_tokens_per_document": 151,
+  "status": "complete"
+}

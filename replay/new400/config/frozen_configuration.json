@@ -1,0 +1,86 @@
+{
+  "allowed_steps": [
+    50
+  ],
+  "analysis_protocol": {
+    "bootstrap_draws": 100000,
+    "correction_scopes": {
+      "50": "all"
+    },
+    "family_size": 12,
+    "primary_corrections": [
+      50
+    ],
+    "schema": "gcube-strict-gtr-analysis-protocol-v1",
+    "status": "FROZEN"
+  },
+  "calibration_indices_per_dataset": {
+    "msmarco": [
+      0,
+      1,
+      2,
+      16
+    ],
+    "nq": [
+      0,
+      1,
+      2,
+      16
+    ]
+  },
+  "cohort_completion_seal_sha256": "0fed1eeabf6061549b7ea8207d03c680c11a368a725968835bf599dc8782d1ce",
+  "cohort_schema": "gcube-strict-gtr-cohort-v1",
+  "cohort_sha256": "5114e012cff41880f89865d1989b2dabcf35deb9dde4ec5baea6927e00eabee9",
+  "correction_scopes": {
+    "50": "all"
+  },
+  "generation_code_sha256": {
+    "scripts/run_gcube_strict_gtr.py": "14008f6867e01825270261bfe91e1c5434f99cf3274dca5cfcf63e2bd1a6869e",
+    "src/overlap_poc/reconstruction.py": "be5d882279b1720505a53f2668fbb1f16ad660cdab5eaeea743c58b9e83bac86",
+    "src/overlap_poc/reviewer_experiments.py": "ada62a9478707efc8fbdc3e8733a8c890c3ac9cfe26e3a73d223286fa842ed1c",
+    "src/overlap_poc/reviewer_gcube_generation.py": "598cb3bc3593e16f676b98ea60a08a3f6e1f250670f2034619dae7033bdeb174",
+    "src/overlap_poc/reviewer_lowstep_generation.py": "02f2fa0dc3cfc1870d90645adbaf68304d0cfaa607a1f170e1a7918ed579bd4e",
+    "src/overlap_poc/stage5d_assembly.py": "3031d135da9d427d86b867e2cd70b684b97aed66205ebe97a1ba239a9ada2f37"
+  },
+  "model_revisions": {
+    "corrector": "f3592b1f0dc6b84a3f1524f80259ebda958b6487",
+    "encoder": "9801579ce813fb37541e6098dffd17959fffcd6e",
+    "inverter": "50ec60382fe46fde9eb4fba60b1b4c6ff2c0c9e7",
+    "t5": "a9723ea7f1b39c1eae772870f3b547bf6ef7e6c1"
+  },
+  "primary_corrections": [
+    50
+  ],
+  "recipe": {
+    "algorithm": "vec2text-iterative-corrector",
+    "batch_size": 1,
+    "beam_width": 8,
+    "candidate_fidelity": "M2 cosine on the effective length-cropped candidate",
+    "candidate_policy": "single Top-1 reused by every downstream FC method",
+    "dtype": "float32",
+    "explicit_l2_normalization": false,
+    "max_model_positions": 32,
+    "oracle_text_repair": false,
+    "sentence_transformer_dense_projection": false,
+    "target_eos_included": true,
+    "target_padding_excluded": true,
+    "target_pooling": "attention-mask mean of final encoder hidden states"
+  },
+  "records_per_dataset": {
+    "50": 3400
+  },
+  "required_corrections": [
+    50
+  ],
+  "runtime_requirements": {
+    "packages": {
+      "torch": "2.12.1+cu130",
+      "transformers": "4.34.1",
+      "vec2text": "0.0.13"
+    },
+    "python_major_minor": "3.11"
+  },
+  "schema": "gcube-strict-gtr-generation-plan-v1",
+  "status": "FROZEN",
+  "step50_scope": "main200"
+}

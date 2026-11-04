@@ -1,0 +1,25 @@
+{
+  "completed": [
+    "Independent source-only 400-span replication across two corpora and two overlap strides.",
+    "Actual FC-R and Center output baselines.",
+    "Complete-window quality strata and both-imperfect diagnostics.",
+    "Separate completed low-correction studies and matched progressive fixed-ownership control.",
+    "Qualitative success/failure examples and embedding/runtime specifications.",
+    "Local sequence replay with exact parity on 400 documents, 6800 candidates, 3600 outputs, 12 primary contrasts and four hard-case cells."
+  ],
+  "public_repository_is_not_external_replication": true,
+  "reported_inconclusive_results": [
+    "NQ/G20 FC-F versus no-overlap.",
+    "Fresh NQ60 correction1 FC-F versus FC-R.",
+    "G30 versus no-overlap in both corpora."
+  ],
+  "schema": "icisc-public-v10-evidence-status-v1",
+  "unresolved": [
+    "Cross-encoder validation.",
+    "Historical checkpoint-training disjointness.",
+    "Performance on the complete historical filter-rejected population.",
+    "Matched prior-work numerical baseline.",
+    "Weaker-access and commercial-deployment validation.",
+    "Public distribution of the full dataset-derived sequence payload."
+  ]
+}

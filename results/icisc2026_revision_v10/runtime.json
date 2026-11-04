@@ -1,0 +1,71 @@
+{
+  "combined": {
+    "concurrent_generation_span": {
+      "complete_utc": "2026-11-04T06:22:55+00:00",
+      "definition": "Earliest main-run start across the two nodes to latest main-run completion.",
+      "hh_mm_ss": "12:49:10.000",
+      "seconds": 46150.0,
+      "start_utc": "2026-11-03T17:33:45+00:00"
+    },
+    "mean_seconds_per_record": 13.274404506674516,
+    "semantics": "Sum of all 6,800 per-record generation timers across both nodes. This is aggregate device work and is not concurrent elapsed wall time.",
+    "summed_per_record_hh_mm_ss": "25:04:25.951",
+    "summed_per_record_seconds": 90265.9506453867,
+    "through_evaluation_completion": {
+      "after_last_generation_hh_mm_ss": "00:00:53.832",
+      "aggregate_metric_rows": 18,
+      "definition": "Earliest main-run start to completion-supervisor record confirming final evaluation complete.",
+      "evaluation_complete_utc": "2026-11-04T06:23:48.831633+00:00",
+      "evaluation_document_rows": 400,
+      "evaluation_status": "complete",
+      "hh_mm_ss": "12:50:03.832",
+      "seconds": 46203.831633,
+      "seconds_after_last_generation_complete": 53.831633
+    }
+  },
+  "controlled_hardware_speedup_claim": false,
+  "hardware": {
+    "gpu_count": 2,
+    "gpu_model": "NVIDIA GeForce RTX 5090",
+    "one_corpus_per_gpu": true,
+    "vram_gb_per_gpu": 32
+  },
+  "per_corpus": {
+    "msmarco": {
+      "completed_utc": "2026-11-04T05:50:51+00:00",
+      "mean_seconds_per_record": 13.001450459044289,
+      "records": 3400,
+      "started_utc": "2026-11-03T17:33:45+00:00",
+      "status_elapsed_wall_hh_mm_ss": "12:17:05.497",
+      "status_elapsed_wall_seconds": 44225.49738909397,
+      "summed_per_record_hh_mm_ss": "12:16:44.932",
+      "summed_per_record_seconds": 44204.931560750585
+    },
+    "nq": {
+      "completed_utc": "2026-11-04T06:22:55+00:00",
+      "mean_seconds_per_record": 13.547358554304742,
+      "records": 3400,
+      "started_utc": "2026-11-03T17:34:57+00:00",
+      "status_elapsed_wall_hh_mm_ss": "12:47:57.695",
+      "status_elapsed_wall_seconds": 46077.694959670305,
+      "summed_per_record_hh_mm_ss": "12:47:41.019",
+      "summed_per_record_seconds": 46061.01908463612
+    }
+  },
+  "schema": "icisc-public-rtx5090-runtime-v1",
+  "scope": {
+    "correction_steps": 50,
+    "documents": 400,
+    "failed_records": 0,
+    "generation_batch_size": 1,
+    "sequence_beam_width": 8,
+    "successful_records": 6800,
+    "unique_generation_records": 6800
+  },
+  "timing_semantics": {
+    "concurrency": "The two corpus runs overlap substantially. Do not add node wall times to report elapsed duration.",
+    "evaluation": "The completion record is from completion_supervisor_status.json; final_evaluation.log contains `complete` and its preserved timestamp aligns with that record.",
+    "status_elapsed_wall_seconds": "Per-node started-to-completed interval, including operational overhead around record generation.",
+    "summed_per_record_seconds": "Sum of candidate record seconds; all 6,800 records have timing values."
+  }
+}

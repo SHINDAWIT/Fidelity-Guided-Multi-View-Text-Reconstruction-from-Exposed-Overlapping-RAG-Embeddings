@@ -1,9 +1,12 @@
 # 자료 범위와 출처
 
-이 저장소에는 중첩 RAG 임베딩 복원 연구의 논문, 구현 코드와 집계 결과를 정리했습니다.
+이 저장소에는 중첩 RAG 임베딩 복원 연구의 v10 원고, 구현 snapshot, 공개 가능한 결과와 sequence replay를 정리했습니다.
 
-- 논문은 **ICISC_2026_paper__52.pdf**로 수록했습니다. 2026-10-18 기준 ICISC 2026 투고·심사 중입니다.
-- src·scripts·configs·선별된 tests 및 의존성 선언은 원본에서 그대로 복사했습니다. SOURCE_MANIFEST.json에 원본 상대경로와 공개 파일의 해시를 기록했습니다.
-- Vec2Text, GTR, PyTorch, Hugging Face 라이브러리 등은 외부 모델·라이브러리입니다. 해당 구현·모델·데이터의 권리는 각 권리자에게 있습니다. 외부 라이브러리 소스·모델 가중치를 이 저장소에 묶어 배포하지 않았습니다.
-- 원시 corpus, 실제 복원문·token arrays, 임베딩, 후보 cache와 checkpoint는 공개 대상에서 제외했습니다.
-- 코드에 별도의 오픈소스 라이선스를 부여하지 않았습니다. 외부 자료의 사용·재배포에는 각 제공처의 조건이 적용됩니다.
+- 논문은 ICISC 2026에 채택되었습니다. `paper/ICISC_2026_revised_v10.pdf`는 현재 공개 원고입니다.
+- `src`, `scripts`, `configs`, 선별된 `tests`와 의존성 선언은 연구 구현 snapshot입니다. 기존 복사본의 출처와 해시는 `SOURCE_MANIFEST.json`에 기록했습니다.
+- `results/icisc2026_revision_v10/`은 새 400구간 실험의 공개 가능한 집계와 분석 결과를 담습니다. 기존 `results/summary.*`는 역사적 60구간 결과입니다.
+- `replay/new400/`은 공개 evaluator·설정·기대 집계와 별도 local full bundle 입력 절차를 제공합니다. benchmark reference/candidate token payload는 저장소에서 재배포하지 않으며, 모델 inversion도 재실행하지 않습니다.
+- Vec2Text, GTR, PyTorch, Hugging Face 라이브러리와 외부 datasets/model weights의 권리는 각 제공자에게 있습니다. 외부 model weights와 corpus 자체는 이 저장소에 묶어 배포하지 않습니다.
+- 원 리뷰 원문, credential, 개인 host path, 계정·과금 정보, 내부 운영 기록은 공개 대상에 포함하지 않습니다.
+- 저장소 공개가 checkpoint 학습자료 비중복, 다른 encoder에서의 일반화, 외부 자료의 재배포 권리를 새로 확립하지 않습니다.
+- 코드에 별도의 오픈소스 라이선스를 부여하지 않았습니다. 외부 자료와 코드의 사용에는 각 제공처의 조건이 적용됩니다.

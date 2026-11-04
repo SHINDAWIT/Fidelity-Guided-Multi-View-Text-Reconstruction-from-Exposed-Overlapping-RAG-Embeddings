@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "snapshot_published_preparation_date": "2026-10-18",
-  "note": "Tracks source snapshot files and the current project summary. Edited document entries retain their original fingerprints.",
+  "note": "Historical 2026-10-18 source snapshot with explicitly tracked document updates. New v10 artifacts are listed in PUBLICATION_MANIFEST.json.",
   "files": [
     {
       "original_project_path": "src/overlap_poc/__init__.py",
@@ -324,11 +324,13 @@
     {
       "original_project_path": "portfolio_draft/C/recruitment_revision_20261018/C_project_summary.md",
       "published_path": "docs/PROJECT_SUMMARY.ko.md",
-      "sha256": "df15416f058a98c2b40a2b3e68b814e8f0166c4eff4432fa347f981a4da07bf6",
-      "bytes": 3848,
+      "sha256": "6a76c960af15e14df57a9d76af60ef6f716994b2cd2794f2f8ab9c28f8724a98",
+      "bytes": 2771,
       "original_sha256": "41898331289af944fc73e3d5d313e259b9e065edaba3a58aac83256ec638b19f",
       "original_bytes": 3858,
-      "modification": "Project-summary wording revised; original document fingerprint retained."
+      "modification": "Updated public project summary to the completed v10 replication; original and pre-update fingerprints retained.",
+      "pre_v10_update_sha256": "df15416f058a98c2b40a2b3e68b814e8f0166c4eff4432fa347f981a4da07bf6",
+      "pre_v10_update_bytes": 3848
     }
   ]
 }

@@ -1,0 +1,11 @@
+{
+  "filename": "ICISC_2026_replay_delivery_full_local_rc.zip",
+  "publicly_redistributed": false,
+  "reason": "Source and reconstructed sequences are dataset-derived; public redistribution permission for the mixed payload has not been established.",
+  "sha256": "c0eacc2345966cae76eb97f808c404fcf906aadd4a4ecd851bef7a1a5c3457a8",
+  "source_urls": [
+    "https://microsoft.github.io/msmarco/",
+    "https://github.com/beir-cellar/beir#disclaimer",
+    "https://ai.google.com/research/NaturalQuestions/download"
+  ]
+}

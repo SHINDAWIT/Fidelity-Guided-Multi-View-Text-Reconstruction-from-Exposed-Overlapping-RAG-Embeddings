@@ -1,0 +1,161 @@
+{
+  "files": [
+    {
+      "modification": null,
+      "path": "code/overlap_poc/__init__.py",
+      "published_sha256": "afdbb83caef9ae936e1b6df45f864c1a7980ec5299109e9369e4c5d1b7ccc93e",
+      "source_sha256": "afdbb83caef9ae936e1b6df45f864c1a7980ec5299109e9369e4c5d1b7ccc93e"
+    },
+    {
+      "modification": null,
+      "path": "code/overlap_poc/chunking.py",
+      "published_sha256": "c832990762b776438b45a339a745c015bb8f565c0d6aa4dda124d9ee1b6e4061",
+      "source_sha256": "c832990762b776438b45a339a745c015bb8f565c0d6aa4dda124d9ee1b6e4061"
+    },
+    {
+      "modification": null,
+      "path": "code/overlap_poc/data.py",
+      "published_sha256": "ce5c46e49dd66222b1b874983c22e8b0addfdc53610db57d22fe9374279ddacd",
+      "source_sha256": "ce5c46e49dd66222b1b874983c22e8b0addfdc53610db57d22fe9374279ddacd"
+    },
+    {
+      "modification": null,
+      "path": "code/overlap_poc/diagnostic_experiment.py",
+      "published_sha256": "198d406712865c5c4e63130e298af6ca703372fb5d5cc63ff0f048b0a816dcec",
+      "source_sha256": "198d406712865c5c4e63130e298af6ca703372fb5d5cc63ff0f048b0a816dcec"
+    },
+    {
+      "modification": null,
+      "path": "code/overlap_poc/diagnostics.py",
+      "published_sha256": "16671984d794d61ba1e42e0993678810eed6ba30b543097f902c812e2ff7e252",
+      "source_sha256": "16671984d794d61ba1e42e0993678810eed6ba30b543097f902c812e2ff7e252"
+    },
+    {
+      "modification": null,
+      "path": "code/overlap_poc/pii.py",
+      "published_sha256": "7e49f55194f52a0ac34447a5950403580ee7cf78609dc16b31e5b90b6d41ec9f",
+      "source_sha256": "7e49f55194f52a0ac34447a5950403580ee7cf78609dc16b31e5b90b6d41ec9f"
+    },
+    {
+      "modification": null,
+      "path": "code/overlap_poc/reconstruction.py",
+      "published_sha256": "be5d882279b1720505a53f2668fbb1f16ad660cdab5eaeea743c58b9e83bac86",
+      "source_sha256": "be5d882279b1720505a53f2668fbb1f16ad660cdab5eaeea743c58b9e83bac86"
+    },
+    {
+      "modification": null,
+      "path": "code/overlap_poc/reviewer_additional_statistics.py",
+      "published_sha256": "5e4e803658fd1ca81f91f3c42888bca9e61b553ca1e9f43fb4ca584768a5d4f0",
+      "source_sha256": "5e4e803658fd1ca81f91f3c42888bca9e61b553ca1e9f43fb4ca584768a5d4f0"
+    },
+    {
+      "modification": null,
+      "path": "code/overlap_poc/reviewer_cohort.py",
+      "published_sha256": "834b8ab533a585980d83bc87bba015923481260f5ab253b56d46afc8e1b847df",
+      "source_sha256": "834b8ab533a585980d83bc87bba015923481260f5ab253b56d46afc8e1b847df"
+    },
+    {
+      "modification": null,
+      "path": "code/overlap_poc/reviewer_cross_encoder_cohort.py",
+      "published_sha256": "59e30e0e31682cf701a6502be5e14caa52da4926841f60bf0e449cc3b21fdd20",
+      "source_sha256": "59e30e0e31682cf701a6502be5e14caa52da4926841f60bf0e449cc3b21fdd20"
+    },
+    {
+      "modification": "Replace author-specific default cache path with Path.home().",
+      "path": "code/overlap_poc/reviewer_cross_encoder_common.py",
+      "published_sha256": "7cd34af0da5f7a6af2bb67eb81e8da7d4bb985fd3328410dd462a1078a541b80",
+      "source_sha256": "17cda8e7ff56e638f60418ab750d77deb8db09bc642da398e7eed9d0e0ec2380"
+    },
+    {
+      "modification": "Normalize excess blank lines at EOF; Python AST unchanged.",
+      "path": "code/overlap_poc/reviewer_experiments.py",
+      "published_sha256": "b59cb7600db744d8212186424d18bf9a8134585f0941fbf292ba2efb6a0bfe35",
+      "source_sha256": "ada62a9478707efc8fbdc3e8733a8c890c3ac9cfe26e3a73d223286fa842ed1c"
+    },
+    {
+      "modification": "Normalize excess blank lines at EOF; Python AST unchanged.",
+      "path": "code/overlap_poc/reviewer_gcube_evaluation.py",
+      "published_sha256": "cce396a5ca5b1ad871b3a6c4959f376a8bb25e5ba8bbb2ceb5ffb1fe6c8860ec",
+      "source_sha256": "a838e1946ee8c695bd55fdc4c9000575a84e075d209be84f3864e839d7d2c7b6"
+    },
+    {
+      "modification": null,
+      "path": "code/overlap_poc/reviewer_gcube_strict_cohort.py",
+      "published_sha256": "19d436f5e94367696dedde17bec1a5d8f313dbe9573d078a20090ecda38b91ad",
+      "source_sha256": "19d436f5e94367696dedde17bec1a5d8f313dbe9573d078a20090ecda38b91ad"
+    },
+    {
+      "modification": null,
+      "path": "code/overlap_poc/reviewer_hardcase_diagnostics.py",
+      "published_sha256": "bd89589393c0eaec9ba01ae2cc0632055459928bfa0192a0df4ceb5a990a78a6",
+      "source_sha256": "bd89589393c0eaec9ba01ae2cc0632055459928bfa0192a0df4ceb5a990a78a6"
+    },
+    {
+      "modification": null,
+      "path": "code/overlap_poc/stage1_strong_saturation.py",
+      "published_sha256": "f11ccdcaf9278853a1033510d1f5ad94dd636e5e891b277ed484eae1c9fecc91",
+      "source_sha256": "f11ccdcaf9278853a1033510d1f5ad94dd636e5e891b277ed484eae1c9fecc91"
+    },
+    {
+      "modification": null,
+      "path": "code/overlap_poc/stage3_longdoc_feasibility.py",
+      "published_sha256": "5cf62dd3d3d912e22f6f402fcf949d1b979ea5531ceac8bba5417e3dd9979086",
+      "source_sha256": "5cf62dd3d3d912e22f6f402fcf949d1b979ea5531ceac8bba5417e3dd9979086"
+    },
+    {
+      "modification": null,
+      "path": "code/overlap_poc/stage3_longdoc_strong.py",
+      "published_sha256": "6940a6b57fa6fe76d7bd9ae4eda6b7cdbe1e96c685b09d07e672a34032aeebed",
+      "source_sha256": "6940a6b57fa6fe76d7bd9ae4eda6b7cdbe1e96c685b09d07e672a34032aeebed"
+    },
+    {
+      "modification": null,
+      "path": "code/overlap_poc/stage4_document_correction.py",
+      "published_sha256": "4f2c076964848af1f70fbd7558b6a483df657bb74c8f80c35ada0557beebc581",
+      "source_sha256": "4f2c076964848af1f70fbd7558b6a483df657bb74c8f80c35ada0557beebc581"
+    },
+    {
+      "modification": null,
+      "path": "code/overlap_poc/stage5_nooverlap.py",
+      "published_sha256": "cca52e80c05f39a89ce561c98c9f70550d1df22b46906b59e5deb7e793b8a6e4",
+      "source_sha256": "cca52e80c05f39a89ce561c98c9f70550d1df22b46906b59e5deb7e793b8a6e4"
+    },
+    {
+      "modification": "Normalize excess blank lines at EOF; Python AST unchanged.",
+      "path": "code/overlap_poc/stage5b_evaluate.py",
+      "published_sha256": "70493262e70b18df52f73ebcc18a66cac8bf1a9144b0175184ff30de909d597d",
+      "source_sha256": "5970c9ca95f88615b8bb4da1c53d729d767243545fc44d0a4259929abe0829db"
+    },
+    {
+      "modification": null,
+      "path": "code/overlap_poc/stage5b_protocol.py",
+      "published_sha256": "a5ecd7e8bd00744ea9e7946d8732a2e17e245e0c257efd3125e4ba1777c0c36b",
+      "source_sha256": "a5ecd7e8bd00744ea9e7946d8732a2e17e245e0c257efd3125e4ba1777c0c36b"
+    },
+    {
+      "modification": null,
+      "path": "code/overlap_poc/stage5c_fidelity_selector.py",
+      "published_sha256": "c49cac693313e1099d8e8a33184d700f4ef2e7cd8028598477604e7448c9790b",
+      "source_sha256": "c49cac693313e1099d8e8a33184d700f4ef2e7cd8028598477604e7448c9790b"
+    },
+    {
+      "modification": null,
+      "path": "code/overlap_poc/stage5d_assembly.py",
+      "published_sha256": "3031d135da9d427d86b867e2cd70b684b97aed66205ebe97a1ba239a9ada2f37",
+      "source_sha256": "3031d135da9d427d86b867e2cd70b684b97aed66205ebe97a1ba239a9ada2f37"
+    },
+    {
+      "modification": null,
+      "path": "code/overlap_poc/stage6a_source_free_assembly.py",
+      "published_sha256": "f8afe971c16a2edee571eb2b7ef996178eb5d7edd72b577c0f2cc3f548f9ef39",
+      "source_sha256": "f8afe971c16a2edee571eb2b7ef996178eb5d7edd72b577c0f2cc3f548f9ef39"
+    },
+    {
+      "modification": null,
+      "path": "code/overlap_poc/strong_pool_preflight.py",
+      "published_sha256": "45b7746df11eec06e6fed33ef948037f81a5acedae85f1eaadd0cbc848b6bbc3",
+      "source_sha256": "45b7746df11eec06e6fed33ef948037f81a5acedae85f1eaadd0cbc848b6bbc3"
+    }
+  ],
+  "schema": "icisc-frozen-replay-code-v1"
+}

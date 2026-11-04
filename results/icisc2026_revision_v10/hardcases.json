@@ -1,0 +1,278 @@
+[
+  {
+    "both_imperfect_boundary_count": 55,
+    "both_imperfect_component_count": 37,
+    "correction_steps": 50,
+    "dataset": "nq",
+    "documents_evaluated": 200,
+    "documents_expected": 200,
+    "fidelity_owner_accuracy": {
+      "bootstrap_draws": 100000,
+      "ci95": [
+        0.6410256410256411,
+        0.8974358974358975
+      ],
+      "ci_width": 0.2564102564102564,
+      "informative_boundary_count": 44,
+      "informative_component_count": 28,
+      "point": 0.7727272727272727,
+      "status": "OK",
+      "valid_bootstrap_draws": 100000
+    },
+    "fidelity_token_success_ratio": {
+      "bootstrap_draws": 100000,
+      "ci95": [
+        0.6681222707423581,
+        0.8467432950191571
+      ],
+      "ci_width": 0.17862102427679905,
+      "informative_boundary_count": 44,
+      "informative_component_count": 28,
+      "point": 0.7579365079365079,
+      "status": "OK",
+      "valid_bootstrap_draws": 100000
+    },
+    "geometry": "G15",
+    "method_comparisons": {
+      "fc_f_minus_fc_center": {
+        "bootstrap_draws": 100000,
+        "ci95": [
+          0.05021834061135371,
+          0.16071428571428573
+        ],
+        "ci_width": 0.11049594510293201,
+        "informative_boundary_count": 44,
+        "informative_component_count": 28,
+        "point": 0.10828025477707007,
+        "status": "OK",
+        "valid_bootstrap_draws": 100000
+      },
+      "fc_f_minus_fc_r": {
+        "bootstrap_draws": 100000,
+        "ci95": [
+          0.029196725269107333,
+          0.15743471248681837
+        ],
+        "ci_width": 0.12823798721771104,
+        "informative_boundary_count": 44,
+        "informative_component_count": 28,
+        "point": 0.09394904458598727,
+        "status": "OK",
+        "valid_bootstrap_draws": 100000
+      }
+    },
+    "thresholds": {
+      "boundaries": 20,
+      "components": 15,
+      "max_ci_width": 0.4,
+      "valid_bootstrap_draws": 95000
+    }
+  },
+  {
+    "both_imperfect_boundary_count": 38,
+    "both_imperfect_component_count": 27,
+    "correction_steps": 50,
+    "dataset": "nq",
+    "documents_evaluated": 200,
+    "documents_expected": 200,
+    "fidelity_owner_accuracy": {
+      "bootstrap_draws": 100000,
+      "ci95": [
+        0.4,
+        0.7407407407407407
+      ],
+      "ci_width": 0.3407407407407407,
+      "informative_boundary_count": 31,
+      "informative_component_count": 22,
+      "point": 0.5806451612903226,
+      "status": "OK",
+      "valid_bootstrap_draws": 100000
+    },
+    "fidelity_token_success_ratio": {
+      "bootstrap_draws": 100000,
+      "ci95": [
+        0.5327102803738317,
+        0.7910447761194029
+      ],
+      "ci_width": 0.2583344957455712,
+      "informative_boundary_count": 31,
+      "informative_component_count": 22,
+      "point": 0.6724137931034483,
+      "status": "OK",
+      "valid_bootstrap_draws": 100000
+    },
+    "geometry": "G20",
+    "method_comparisons": {
+      "fc_f_minus_fc_center": {
+        "bootstrap_draws": 100000,
+        "ci95": [
+          0.06336088154269973,
+          0.18181818181818182
+        ],
+        "ci_width": 0.1184573002754821,
+        "informative_boundary_count": 31,
+        "informative_component_count": 22,
+        "point": 0.11730205278592376,
+        "status": "OK",
+        "valid_bootstrap_draws": 100000
+      },
+      "fc_f_minus_fc_r": {
+        "bootstrap_draws": 100000,
+        "ci95": [
+          0.02932551319648094,
+          0.1786833855799373
+        ],
+        "ci_width": 0.14935787238345635,
+        "informative_boundary_count": 31,
+        "informative_component_count": 22,
+        "point": 0.10263929618768329,
+        "status": "OK",
+        "valid_bootstrap_draws": 100000
+      }
+    },
+    "thresholds": {
+      "boundaries": 20,
+      "components": 15,
+      "max_ci_width": 0.4,
+      "valid_bootstrap_draws": 95000
+    }
+  },
+  {
+    "both_imperfect_boundary_count": 496,
+    "both_imperfect_component_count": 149,
+    "correction_steps": 50,
+    "dataset": "msmarco",
+    "documents_evaluated": 200,
+    "documents_expected": 200,
+    "fidelity_owner_accuracy": {
+      "bootstrap_draws": 100000,
+      "ci95": [
+        0.7494553376906318,
+        0.8260869565217391
+      ],
+      "ci_width": 0.07663161883110736,
+      "informative_boundary_count": 444,
+      "informative_component_count": 143,
+      "point": 0.7882882882882883,
+      "status": "OK",
+      "valid_bootstrap_draws": 100000
+    },
+    "fidelity_token_success_ratio": {
+      "bootstrap_draws": 100000,
+      "ci95": [
+        0.7208026850694799,
+        0.7815183847160115
+      ],
+      "ci_width": 0.06071569964653167,
+      "informative_boundary_count": 444,
+      "informative_component_count": 143,
+      "point": 0.7514145605431912,
+      "status": "OK",
+      "valid_bootstrap_draws": 100000
+    },
+    "geometry": "G15",
+    "method_comparisons": {
+      "fc_f_minus_fc_center": {
+        "bootstrap_draws": 100000,
+        "ci95": [
+          0.11065203459888709,
+          0.14791610426829807
+        ],
+        "ci_width": 0.03726406966941098,
+        "informative_boundary_count": 444,
+        "informative_component_count": 143,
+        "point": 0.12934851359898797,
+        "status": "OK",
+        "valid_bootstrap_draws": 100000
+      },
+      "fc_f_minus_fc_r": {
+        "bootstrap_draws": 100000,
+        "ci95": [
+          0.052952167867623336,
+          0.09212756123863812
+        ],
+        "ci_width": 0.039175393371014784,
+        "informative_boundary_count": 444,
+        "informative_component_count": 143,
+        "point": 0.07242251739405439,
+        "status": "OK",
+        "valid_bootstrap_draws": 100000
+      }
+    },
+    "thresholds": {
+      "boundaries": 20,
+      "components": 15,
+      "max_ci_width": 0.4,
+      "valid_bootstrap_draws": 95000
+    }
+  },
+  {
+    "both_imperfect_boundary_count": 336,
+    "both_imperfect_component_count": 137,
+    "correction_steps": 50,
+    "dataset": "msmarco",
+    "documents_evaluated": 200,
+    "documents_expected": 200,
+    "fidelity_owner_accuracy": {
+      "bootstrap_draws": 100000,
+      "ci95": [
+        0.6866666666666666,
+        0.7933333333333333
+      ],
+      "ci_width": 0.10666666666666669,
+      "informative_boundary_count": 298,
+      "informative_component_count": 129,
+      "point": 0.7416107382550335,
+      "status": "OK",
+      "valid_bootstrap_draws": 100000
+    },
+    "fidelity_token_success_ratio": {
+      "bootstrap_draws": 100000,
+      "ci95": [
+        0.7010068328219244,
+        0.7877171266718797
+      ],
+      "ci_width": 0.08671029384995521,
+      "informative_boundary_count": 298,
+      "informative_component_count": 129,
+      "point": 0.7457386363636364,
+      "status": "OK",
+      "valid_bootstrap_draws": 100000
+    },
+    "geometry": "G20",
+    "method_comparisons": {
+      "fc_f_minus_fc_center": {
+        "bootstrap_draws": 100000,
+        "ci95": [
+          0.13109131817722172,
+          0.17757575757575758
+        ],
+        "ci_width": 0.04648443939853586,
+        "informative_boundary_count": 298,
+        "informative_component_count": 129,
+        "point": 0.15466748017083587,
+        "status": "OK",
+        "valid_bootstrap_draws": 100000
+      },
+      "fc_f_minus_fc_r": {
+        "bootstrap_draws": 100000,
+        "ci95": [
+          0.03817534778388871,
+          0.09437229437229437
+        ],
+        "ci_width": 0.05619694658840566,
+        "informative_boundary_count": 298,
+        "informative_component_count": 129,
+        "point": 0.06619890176937157,
+        "status": "OK",
+        "valid_bootstrap_draws": 100000
+      }
+    },
+    "thresholds": {
+      "boundaries": 20,
+      "components": 15,
+      "max_ci_width": 0.4,
+      "valid_bootstrap_draws": 95000
+    }
+  }
+]

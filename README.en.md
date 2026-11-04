@@ -1,54 +1,45 @@
 # Fidelity-Guided Multi-View Text Reconstruction
 ## from Exposed Overlapping RAG Embeddings
 
-[한국어](README.md) · [Paper PDF](paper/ICISC_2026_paper__52.pdf) · [Implementation guide](docs/IMPLEMENTATION.md) · [Results](docs/EXPERIMENTS.md)
+[한국어](README.md) · [v10 paper](paper/ICISC_2026_revised_v10.pdf) · [Experiments](docs/EXPERIMENTS.md) · [Reproducibility](docs/REPRODUCIBILITY.md) · [Implementation](docs/IMPLEMENTATION.md)
 
-**Paper:** Submitted to ICISC 2026; under review as of October 18, 2026.
+**Paper status:** Accepted to ICISC 2026. This repository provides the revised v10 manuscript and reproducibility materials.
 
-## Research overview
+This work studies how to select and assemble independently inverted views of overlapping RAG chunks. It reuses Vec2Text's whole-view cosine fidelity and requires neither a new inverter nor a learned confidence model.
 
-Independently inverting overlapping text embeddings produces several imperfect reconstructions of shared content. Their insertions and deletions can also shift boundaries. This study investigates how to select and assemble these correlated outputs.
+## Confirmatory replication
 
-The project reuses the public pretrained GTR/Vec2Text models and the whole-view cosine fidelity score already computed by Vec2Text. Project-specific processing validates raw-window inputs, selects overlap owners, assembles outputs, and separates reconstruction metrics from evaluation-only diagnostics. It does not train a new inverter or confidence model.
+A separately frozen replication evaluates 200 Natural Questions and 200 MS MARCO source spans, each containing 151 protected reference positions. It uses matched GTR-T5-base and the public GTR/NQ Vec2Text inverter/corrector at correction 50 and beam width 8. All 6,800 unique candidates and 3,600 method-document outputs completed with no generation failures.
 
-## Main result
+| Corpus / geometry | FC–F | FC–R | Center | FC–L | NO |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| NQ / G15 | **98.19%** | 96.26% | 95.73% | 96.02% | 96.71% |
+| NQ / G20 | **96.98%** | 96.23% | 95.99% | 96.20% | 96.71% |
+| MS MARCO / G15 | **86.69%** | 81.76% | 79.22% | 79.01% | 82.23% |
+| MS MARCO / G20 | **84.21%** | 81.91% | 80.72% | 80.41% | 82.23% |
 
-Both fixed-coordinate methods use the **same eight Top-1 views per span**, the same coordinates, and the same clipping, null, length, and tie handling. Only the ownership rule changes.
+FC–F exceeds actual fixed-right and center-splice outputs in all four corpus/geometry cells. Eleven of the twelve prospectively fixed paired contrasts have positive family-adjusted intervals. The exception is NQ/G20 versus no-overlap: +0.2748 percentage points with adjusted interval [−0.7384,+1.3411].
 
-Evaluation: **60 overlap-stable English Natural Questions spans × 136 reference positions = 8,160 positions**.
+The overlap policies use 9, 7, and 5 vectors for G15, G20, and no-overlap. The policy comparisons therefore do not identify an equal-budget causal effect of overlap.
 
-| Method | Matched reference positions | Recovery | Total edits |
-| --- | ---: | ---: | ---: |
-| FC–L: lower-index owner | 7,823 / 8,160 | 95.87% | 415 |
-| FC–F: corresponding-fidelity owner | 8,045 / 8,160 | **98.59%** | **137** |
+## Historical mechanism study
 
-The within-sample difference is **+222 matches, +2.72 percentage points, and 278 fewer edits**. This is a **post-hoc exploratory** analysis. Recovery measures matched reference positions, not full-document exact reconstruction.
+The original 60-span NQ study remains a separate historical analysis. With the same eight saved views and fixed-coordinate rules, FC–F recovers 8,045/8,160 positions (98.59%) versus 7,823/8,160 (95.87%) for FC–L, while total edits fall from 415 to 137. This ownership comparison was post hoc on the historical cohort and is not pooled with the new replication.
 
-Progressive CP–F adds 16 matches over FC–F but increases insertions from 22 to 41 and edits from 137 to 140, while exact spans decrease from 38/60 to 35/60. This is a whole-method comparison: boundary inference and length handling also differ.
+## Public results and replay
 
-## What to inspect
+- [Revision-v10 results](results/icisc2026_revision_v10/) provide public aggregate, paired-contrast, runtime, and post-hoc G30 records.
+- [New-400 replay](replay/new400/README.md) provides a public evaluator, frozen configuration, and expected aggregates, plus an explicit path for supplying a separately held local full-sequence bundle.
+- `python3 tools/verify_summary.py` checks arithmetic and file consistency for the historical 60-span public summary.
 
-- [Input contracts](src/overlap_poc/chunking.py#L226): compare independently tokenized raw substrings against intended token slices; validate 31 content tokens plus EOS.
-- [Existing-model adapter](src/overlap_poc/reconstruction.py#L175): pretrained Vec2Text inference and observation of existing candidate scores.
-- [Fixed-coordinate assembly](src/overlap_poc/stage5d_assembly.py#L163): deterministic ownership, nulls, clipping, and triple coverage.
-- [Progressive assembly](src/overlap_poc/stage6a_source_free_assembly.py#L235): accumulated suffix / next-prefix alignment and whole-view ownership.
-- [Evaluation](src/overlap_poc/stage5d_assembly.py#L200): matched positions, substitutions, insertions, deletions, edit totals, and span exact match.
-- [Resume guards](src/overlap_poc/stage6c_strong.py#L149): run fingerprint and completed-key order validation.
+The repository does not redistribute benchmark reference/candidate token payloads, so a fresh clone alone cannot run the full sequence replay. An isolated replay with the local full bundle passed, but it does not rerun inversion or establish checkpoint-training disjointness. Model weights and external corpora are not redistributed here.
 
-I studied the existing Vec2Text input and inference pipeline, worked on output selection and assembly, and compared reconstruction errors. The analysis separates input-representation differences from reconstruction errors and measures how assembly rules affect each error type.
+## Boundaries
 
-The recorded stack includes Python, pretrained Vec2Text, PyTorch GPU inference in a CUDA environment, Transformers/tokenizers, Hugging Face datasets, NumPy, YAML/JSON, and Linux.
+- Results remain limited to one matched GTR/Vec2Text encoder–inverter pair.
+- Historical checkpoint training membership is unknown.
+- Performance over all 159 historically filter-excluded documents, including 92 overflow cases, is not measured.
+- We do not establish commercial-system feasibility, weaker unknown-encoder attacks, or a matched numeric implementation of another inversion paper.
+- The post-hoc equal-vector-count G30 diagnostic does not equalize information content or decoder work.
 
-## Inspect the published numbers
-
-```bash
-python3 tools/verify_summary.py
-```
-
-This uses only Python's standard library to check aggregate arithmetic, CSV agreement, the paper's checksum, and copied-source integrity. Research-pipeline execution requires a separate environment.
-
-The publication includes selected source code, configurations, existing synthetic-input tests, and aggregate JSON/CSV. It omits benchmark text, actual reconstruction/token arrays, embeddings, model weights, and checkpoints. It is therefore not a self-contained reproduction of the paper's end-to-end GPU experiment. Some original runners refer to withheld frozen artifacts.
-
-The aggregate checker runs separately from the original tests and GPU inference. Results remain specific to the pretrained GTR/Vec2Text setting and the selected stable English NQ subset. Source-free assembly is distinct from reference-based evaluation and oracle diagnostics. The eight-versus-five-vector overlap/no-overlap comparison is not an equal-budget estimate.
-
-See [reproducibility boundaries](docs/REPRODUCIBILITY.md), [aggregate records](results/README.md), and [materials and attribution](NOTICE.md).
+See [experiment details](docs/EXPERIMENTS.md), [reproducibility boundaries](docs/REPRODUCIBILITY.md), and [materials and attribution](NOTICE.md).

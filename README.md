@@ -1,98 +1,78 @@
 # Fidelity-Guided Multi-View Text Reconstruction
 ## from Exposed Overlapping RAG Embeddings
 
-중첩된 임베딩의 여러 복원 결과를 선택·결합하고, 입력 조건과 변경 영향을 분석한 연구입니다.
+노출된 중첩 RAG 임베딩에서 얻은 여러 복원 결과를 fidelity로 선택·결합하고, 실제 조립 출력에서 효과와 한계를 검증한 연구입니다.
 
-[논문 PDF](paper/ICISC_2026_paper__52.pdf) · [프로젝트 소개서](docs/PROJECT_SUMMARY.ko.md) · [구현 안내](docs/IMPLEMENTATION.md) · [실험과 결과](docs/EXPERIMENTS.md) · [English](README.en.md)
+[v10 논문 PDF](paper/ICISC_2026_revised_v10.pdf) · [실험과 결과](docs/EXPERIMENTS.md) · [재현 안내](docs/REPRODUCIBILITY.md) · [구현 안내](docs/IMPLEMENTATION.md) · [English](README.en.md)
 
-**논문:** ICISC 2026 투고·심사 중(2026-10-18 기준).
+**논문 상태:** ICISC 2026 채택. v10 개정 원고와 재현 자료를 제공합니다.
 
-## 30초로 읽는 연구
+## 핵심 결과
 
-- **문제:** 서로 겹치는 텍스트 구간의 임베딩을 각각 역복원하면, 같은 원문 부분에 여러 불완전한 출력이 생깁니다. 단순 연결은 중복과 삽입·삭제에 따른 경계 어긋남을 남깁니다.
-- **접근:** 공개 사전학습 Vec2Text의 출력과 기존 임베딩 일치도 점수를 활용해, 중첩 부분을 어느 출력에서 가져올지 결정하고 결과를 결합했습니다.
-- **분석:** 동일한 복원 결과에서 선택 규칙의 효과를 비교하고, 복원율과 삽입·삭제·치환·완전일치를 분리해 변경 영향을 검토했습니다.
+별도로 고정한 NQ 200개와 MS MARCO 200개의 151-token 구간에서 G15, G20, no-overlap 정책을 비교했습니다. GTR-T5-base와 공개 GTR/NQ Vec2Text inverter/corrector를 사용하고, correction 50·beam 8 조건에서 후보 6,800개와 method-document 출력 3,600개를 완성했습니다. 생성 실패는 없었습니다.
 
-## 대표 결과
+| corpus / geometry | FC–F | FC–R | Center | FC–L | NO |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| NQ / G15 | **98.19%** | 96.26% | 95.73% | 96.02% | 96.71% |
+| NQ / G20 | **96.98%** | 96.23% | 95.99% | 96.20% | 96.71% |
+| MS MARCO / G15 | **86.69%** | 81.76% | 79.22% | 79.01% | 82.23% |
+| MS MARCO / G20 | **84.21%** | 81.91% | 80.72% | 80.41% | 82.23% |
 
-**동일한 60개 평가 구간 × 구간당 136개 = 8,160개 정답 토큰 위치**를 평가했습니다. 각 구간의 같은 8개 Top-1 복원 결과, 좌표·길이·빈 위치·동률 처리를 고정하고 **선택 규칙만** 바꾼 비교입니다.
+FC–F는 같은 저장 후보·좌표·crop·동률 규칙을 사용하는 FC–R과 Center보다 네 corpus/geometry 셀 모두에서 높았습니다. 사전에 고정한 12개 paired contrast 중 11개의 다중비교 보정 신뢰구간이 양수였습니다. NQ/G20의 FC–F−NO는 +0.2748%p, 보정 구간 [−0.7384,+1.3411]로 양의 우위가 확정되지 않았습니다.
+
+이 결과는 테스트한 GTR/Vec2Text 조합에서 fidelity 기반 ownership selection을 지지합니다. G15/G20/NO는 각각 9/7/5개 vector를 사용하므로 overlap 자체의 동일 예산 인과효과를 뜻하지 않습니다.
+
+## 역사적 60구간 분석
+
+기존 NQ 60구간 분석은 기전과 progressive assembly의 상충관계를 보여주는 별도 결과로 유지합니다.
 
 | 고정 좌표 방식 | 정확히 맞춘 정답 위치 | 토큰 복원율 | 총 편집량 |
 | --- | ---: | ---: | ---: |
-| FC–L: 앞쪽 출력 우선 | 7,823 / 8,160 | 95.87% | 415 |
-| FC–F: 기존 점수가 높은 출력 선택 | 8,045 / 8,160 | **98.59%** | **137** |
+| FC–L | 7,823 / 8,160 | 95.87% | 415 |
+| FC–F | 8,045 / 8,160 | **98.59%** | **137** |
 
-**+222개 정답 위치, +2.72%p, 편집량 278개 감소**를 확인했습니다. 동일 표본에 대한 **사후 탐색 분석**입니다. 복원율은 정답 토큰 위치의 회수율이며, 문서 전체를 완벽히 복원한 비율과 다릅니다.
+동일 표본의 사후 분석에서 FC–F는 FC–L보다 정답 위치를 222개 더 복원했습니다. CP–F는 FC–F보다 16개 위치를 더 복원했지만 삽입과 총 편집량이 늘고 완전일치 구간이 줄었습니다. 새 400구간 확인 실험과 이 역사적 결과는 합산하지 않습니다.
 
-정렬형 CP–F는 FC–F보다 16개 위치를 더 복원했지만, 삽입은 22→41개, 총 편집량은 137→140개로 늘고 완전일치 구간은 38/60→35/60으로 줄었습니다. 이는 경계 추정·길이 처리도 달라지는 **전체 방식 비교**입니다. [조건·오류 유형·한계 보기](docs/EXPERIMENTS.md)
+## 재현과 공개 자료
 
-## 구현과 문제 해결
+- [새 400구간 결과](results/icisc2026_revision_v10/)에는 공개 가능한 집계·paired contrast·runtime·사후 G30 진단을 정리합니다.
+- `python3 tools/verify_revision_results.py`는 새 400구간 집계·12개 대조·파일 해시를 검산합니다.
+- [새 400구간 replay](replay/new400/README.md)는 공개 evaluator·설정·기대 집계와, 별도로 보유한 local full sequence bundle을 명시적으로 제공했을 때 assembly와 고정 분석을 확인하는 절차를 설명합니다.
+- `python3 tools/verify_summary.py`는 역사적 60구간 공개 집계의 산술과 파일 일관성을 확인합니다.
+- 모델 가중치와 외부 corpus 자체는 저장소에 재배포하지 않습니다.
 
-| 관찰한 문제 | 프로젝트에서 추가한 처리 | 읽어 볼 코드 |
+공개 저장소만으로는 benchmark reference/candidate token payload를 제공하지 않으므로 full sequence replay가 실행되지 않습니다. 로컬 full bundle을 사용한 격리 replay는 통과했지만, 이 절차는 inversion을 다시 실행하거나 checkpoint 학습자료 비중복을 증명하지 않습니다.
+
+## 구현에서 다룬 문제
+
+| 문제 | 처리 | 코드 |
 | --- | --- | --- |
-| 원문 token slice와 문자열의 독립 재토큰화가 달라질 수 있음 | 토큰 ID 일치, EOS/PAD, 최대 32개 입력 위치를 검증하고 안정적인 입력을 선별 | [chunking.py](src/overlap_poc/chunking.py#L226), [reconstruction.py](src/overlap_poc/reconstruction.py#L229) |
-| 중첩 복원 결과의 중복·경계 어긋남 | 고정 좌표 선택 및 제한된 suffix/prefix 정렬·결합, 동률·짧은 출력·삼중 관측 처리 | [stage5d_assembly.py](src/overlap_poc/stage5d_assembly.py#L163), [stage6a_source_free_assembly.py](src/overlap_poc/stage6a_source_free_assembly.py#L235) |
-| 복원율만 보면 추가 삽입을 놓칠 수 있음 | 복원율과 삽입·삭제·치환·편집량·구간 완전일치를 별도 평가 | [diagnostics.py](src/overlap_poc/diagnostics.py), [평가 함수](src/overlap_poc/stage5d_assembly.py#L200) |
-| 서로 다른 실행의 중간 결과를 잘못 재사용할 수 있음 | 입력·모델·설정 fingerprint 및 완료 key의 순서·길이 검증 | [stage6c_strong.py](src/overlap_poc/stage6c_strong.py#L149) |
+| 원문 token slice와 문자열 재토큰화의 불일치 | 토큰 ID, EOS/PAD, 입력 위치 검증 | [chunking.py](src/overlap_poc/chunking.py#L226), [reconstruction.py](src/overlap_poc/reconstruction.py#L229) |
+| 중첩 출력의 중복·경계 어긋남 | 고정 좌표 및 제한된 progressive 결합, null·tie·triple coverage 처리 | [stage5d_assembly.py](src/overlap_poc/stage5d_assembly.py#L163), [stage6a_source_free_assembly.py](src/overlap_poc/stage6a_source_free_assembly.py#L235) |
+| 복원율이 삽입 오류를 직접 벌점화하지 않음 | 복원율과 S/I/D, edit, exact-span을 분리 보고 | [diagnostics.py](src/overlap_poc/diagnostics.py) |
+| 다른 실행의 cache 혼용 위험 | 실행 identity와 completed-key 검증 | [stage6c_strong.py](src/overlap_poc/stage6c_strong.py#L149) |
 
-기존 Vec2Text가 제공하는 후보 생성·교정·beam 검색·cosine 점수를 재사용했습니다. 프로젝트의 추가 입력 검증·선택·결합·평가와 구분해 읽을 수 있도록 [함수별 구현 안내](docs/IMPLEMENTATION.md)를 정리했습니다.
+결합 단계는 복원 결과·fidelity·알려진 순서와 geometry만 사용합니다. 정답 원문은 입력 검증과 사후 평가·진단에서만 사용합니다.
 
-```mermaid
-flowchart LR
-    A["입력 토큰·EOS 검증"] --> B["기존 GTR / Vec2Text 추론"]
-    B --> C["복원 결과 + 기존 점수"]
-    C --> D["원문 미참조 선택·결합"]
-    D --> E["오류 유형별 사후 평가"]
-    R["정답 원문"] --> E
-```
-
-결합은 복원 결과·점수·알려진 구간 배치만 사용합니다. 원문과 oracle를 사용하는 분석은 사후 평가·진단입니다.
-
-## 담당 업무와 사용 기술
-
-연구를 직접 수행하며 기존 Vec2Text의 입력·추론 구조를 확인하고, 복원 결과의 선택·결합과 비교 평가를 다뤘습니다. 입력 표현 차이와 복원 오류를 구분하고, 결합 규칙이 오류 유형에 미치는 영향을 분석했습니다.
-
-| 기술 | 사용 방식 |
-| --- | --- |
-| Python | 입력 검증·선택·결합·평가 파이프라인 |
-| Vec2Text | 공개 사전학습 역복원 모델과 기존 점수 활용 |
-| PyTorch / CUDA | PyTorch 기반 GPU 추론(CUDA 환경) |
-| Transformers / tokenizers | 모델·토큰화 호출, offsets·EOS/PAD·입력 길이 검증 |
-| Hugging Face datasets | revision을 지정한 BEIR/Natural Questions 로드 |
-| NumPy / YAML / JSON | 임베딩 배열·설정·결과·중간 상태 저장 |
-| Linux | 연구 실험 실행 환경 |
-
-입력·호출 계약을 분석하고 오류 원인을 구분하며, 결합 규칙 변경의 영향을 검증했습니다. 자세한 연구 과정은 [프로젝트 소개서](docs/PROJECT_SUMMARY.ko.md)에 정리했습니다.
-
-## 저장소 둘러보기
+## 저장소 구성
 
 ```text
-paper/ICISC_2026_paper__52.pdf   논문 PDF
-docs/                          연구 소개·구현·실험·재현 범위
-src/overlap_poc/                원본 핵심 코드와 필요한 내부 의존 모듈
-scripts/                       선별한 기존 실험 실행 진입점
-configs/                       관련 기존 설정·평가 프로토콜
-tests/                         선별한 기존 합성 입력 중심 테스트
-results/summary.json            네 방식의 집계 수치와 조건
-results/summary.csv             같은 집계 수치의 표 형식
-tools/verify_summary.py         산술·CSV·PDF·복사본 무결성 확인
-SOURCE_MANIFEST.json            복사한 원본 파일의 상대경로·SHA-256
+paper/ICISC_2026_revised_v10.pdf  현재 공개 원고
+docs/                              실험·구현·재현 범위
+results/icisc2026_revision_v10/   새 400구간 공개 결과
+replay/new400/                    새 400구간 sequence replay
+src/, scripts/, configs/          연구 구현 snapshot
+tests/                            합성 입력 중심 테스트
+results/summary.json              역사적 60구간 집계
+tools/verify_summary.py           역사적 집계 검산
 ```
 
-**GPU·설치 없이 집계 수치 확인:**
+## 현재 한계
 
-```bash
-python3 tools/verify_summary.py
-```
+- 확인 실험은 하나의 matched GTR/Vec2Text encoder–inverter pair에 한정됩니다.
+- checkpoint의 실제 학습자료와 평가 자료의 비중복은 확립되지 않았습니다.
+- 역사적 tokenizer filter 탈락 159개 전체, 특히 overflow 92개의 성능은 평가하지 않았습니다.
+- 약한 공격자 조건, 상용 RAG 환경, 동등 관측 조건의 다른 inversion 연구 baseline은 미검증입니다.
+- 동일 vector 수 G30 사후 진단도 정보량과 decoder work까지 같게 만든 실험은 아닙니다.
 
-위 명령은 집계표의 산술·파일 일치를 확인합니다. 모델 추론이나 논문 실험의 재실행은 아닙니다.
-
-## 재현 범위와 한계
-
-- 공개본에는 코드·관련 설정·기존 테스트와 집계 수치를 담았습니다. 원시 corpus, 실제 복원문·token arrays, 임베딩, 모델 가중치, 중간 checkpoint는 포함하지 않았습니다.
-- 이 저장소만으로 논문의 end-to-end GPU 실험이나 원시 출력의 재채점을 재현할 수는 없습니다. 원본 runner의 일부 설정은 공개하지 않은 frozen artifact를 참조합니다.
-- 공개 검산 명령은 집계 산술·파일 일관성을 검사합니다. 기존 테스트와 GPU 추론은 별도의 실행환경이 필요합니다.
-- 결과는 공개 사전학습 GTR/Vec2Text 조합과 토큰화가 안정적인 영어 NQ 구간에 한정됩니다.
-- overlap/no-overlap의 8개 대 5개 벡터 비교는 동일 계산 예산의 비교가 아닙니다.
-
-[환경 기록·테스트 범위·재현 수준](docs/REPRODUCIBILITY.md) · [자료 범위와 출처](NOTICE.md)
+[자세한 결과와 해석](docs/EXPERIMENTS.md) · [재현 수준](docs/REPRODUCIBILITY.md) · [자료 범위](NOTICE.md)
