@@ -305,8 +305,8 @@
     },
     {
       "path": "replay/releases/ICISC_2026_original60_cached_replay.zip",
-      "bytes": 1008656,
-      "sha256": "49f50e479a69470f062d98257cf9d4d9eb75c434ac4ceee32ca61c7b037be677"
+      "bytes": 707146,
+      "sha256": "64d65ee5e6a8470b99366af431bf7d4dce2300c67bb46952945f389e5b958eaf"
     },
     {
       "path": "replay/releases/ICISC_2026_replay_delivery_full_local_rc.zip",
