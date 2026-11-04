@@ -1,0 +1,102 @@
+{
+  "additional_replay": {
+    "fresh_isolated_run": true,
+    "gpu_visible": false,
+    "original_repository_on_pythonpath": false,
+    "payload_sha256": "ec9d5dba9ece586b39e1b1f830b5f76a239dfe78310338e3ca505370237731bc",
+    "private_mapping_included": false,
+    "result": {
+      "controls": {
+        "m1_rows": 4000,
+        "t1_documents": 80
+      },
+      "jobs": 9,
+      "method_rows_checked": 2480,
+      "package_status": "LOCAL_RELEASE_CANDIDATE",
+      "status": "PASS"
+    },
+    "status": "PASS"
+  },
+  "archive": {
+    "bytes": 7552300,
+    "files": 17,
+    "manifest_status": "LOCAL_RELEASE_CANDIDATE",
+    "path": "ICISC_2026_replay_delivery_local_rc.zip",
+    "sensitive_marker_hits": 0,
+    "sha256": "0ab02e85ea02a1b0b350382503ade6a1e5106f95f876177e6f6502fa0fdf8f51"
+  },
+  "full_local_archive": {
+    "bytes": 2453417,
+    "files": 13,
+    "isolated_replay": {
+      "bootstrap_draws": 100000,
+      "candidate_records": 6800,
+      "checks": {
+        "aggregate_cells": true,
+        "coverage": true,
+        "document_rows": true,
+        "primary_12_contrasts": true,
+        "table5_hardcases": true
+      },
+      "documents": 400,
+      "gpu_required": false,
+      "inversion_rerun": false,
+      "method_document_outputs": 3600,
+      "status": "PASS"
+    },
+    "path": "ICISC_2026_replay_delivery_full_local_rc.zip",
+    "sensitive_marker_hits": 0,
+    "sha256": "c0eacc2345966cae76eb97f808c404fcf906aadd4a4ecd851bef7a1a5c3457a8"
+  },
+  "historical60": {
+    "fresh_isolated_run": true,
+    "gpu_visible": false,
+    "limitations": [
+      "Does not rerun inversion or embedding computation.",
+      "The historical bundle retains absolute paths in its frozen protocol and is not included in the anonymous archive."
+    ],
+    "original_repository_on_pythonpath": false,
+    "output_manifest_sha256": "b0dc2123652a617118a2b8b134029bb93b4341e557241198aeadf01a7f17d42e",
+    "parity": {
+      "method_rows_checked": 540,
+      "methods_per_passage": 9,
+      "passages": 60,
+      "score_fields_per_method": 11,
+      "status": "PASS"
+    },
+    "scope": "stored candidates; 60 passages; nine methods; eleven scorer fields",
+    "source_bundle_manifest_sha256": "e500a01761432f1338b2a204e099ae62014a5d7758bf2c33cb9cb1fd935a3111",
+    "status": "PASS"
+  },
+  "new400": {
+    "completion_seal_sha256": "cd7bcc6f511a032d08a76df509dc7efa881e4d9eed2064767e8b4a725b2fe84e",
+    "datasets": {
+      "msmarco": 200,
+      "nq": 200
+    },
+    "documents": 400,
+    "hardcase_cells": 4,
+    "method_document_outputs": 3600,
+    "primary_contrasts": 12,
+    "source_sha256": {
+      "aggregate_cells.csv": "9b99f12c8d8679cdaff10790c1811d094a223193888e3f27d35145a7a194ad91",
+      "evaluation.json": "62b0836fb613294fa27020d9b44c943c1feba927c60fb61cebddc01d950ca31f",
+      "per_document_metrics.jsonl": "a4f3e43a5d74a5742dc0bf4fbda5d68110f4a25b0a7fd19881ac4585a06ba820"
+    },
+    "status": "PASS",
+    "unique_generation_records": 6800
+  },
+  "release": {
+    "author_license_review_required": true,
+    "published": false,
+    "status": "LOCAL_RELEASE_CANDIDATE",
+    "uploaded": false
+  },
+  "schema": "icisc-replay-delivery-audit-v1",
+  "status": "PASS_WITH_DISCLOSED_RELEASE_GAPS",
+  "v7_table5": {
+    "external_publication_clearance": false,
+    "numerical_recalculation_material_in_archive": true,
+    "sequence_level_replay_material_in_full_local_archive": true
+  }
+}

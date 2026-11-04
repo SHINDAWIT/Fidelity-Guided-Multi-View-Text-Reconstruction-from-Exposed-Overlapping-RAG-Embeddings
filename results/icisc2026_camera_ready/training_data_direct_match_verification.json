@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "verification": "Independent direct Parquet-row lookup; pinned-tokenizer IDs and stored source-row hashes",
+  "checks": [
+    {
+      "parent_id": "doc57134",
+      "window_key": "f3ffbf0e574479d6993c6f608903d1c6ce1353187e3e4589e8d7a28162baabdd",
+      "shard": 0,
+      "row_in_shard": 53061,
+      "nonpadding_positions": 32,
+      "raw_training_text_sha_and_token_ids": "PASS"
+    },
+    {
+      "parent_id": "doc147243",
+      "window_key": "05f5f91e00dc70e696189baafe587e380b5457aef80aff00c0b592527b338a80",
+      "shard": 0,
+      "row_in_shard": 365624,
+      "nonpadding_positions": 32,
+      "raw_training_text_sha_and_token_ids": "PASS"
+    },
+    {
+      "parent_id": "doc323273",
+      "window_key": "22aece382b71b4b50a158df94ba36100d20c2ef5aca4ec1ebd23c337f65bfbf2",
+      "shard": 1,
+      "row_in_shard": 709539,
+      "nonpadding_positions": 32,
+      "raw_training_text_sha_and_token_ids": "PASS"
+    },
+    {
+      "parent_id": "doc487871",
+      "window_key": "4a45fd645cb0fda00d4c76bf96f8e0ca25654d908ae14a8621850f7960f411a2",
+      "shard": 2,
+      "row_in_shard": 189860,
+      "nonpadding_positions": 32,
+      "raw_training_text_sha_and_token_ids": "PASS"
+    },
+    {
+      "parent_id": "doc494316",
+      "window_key": "3915a9af34d41e06337bae01e089839abe317dbbd5c53018402669b68a79883d",
+      "shard": 2,
+      "row_in_shard": 645691,
+      "nonpadding_positions": 32,
+      "raw_training_text_sha_and_token_ids": "PASS"
+    },
+    {
+      "parent_id": "doc438799",
+      "window_key": "d479d2a48962f6bab4067d334c48644093a6aa7b3ae30a88ed44b5b8d902ac38",
+      "shard": 2,
+      "row_in_shard": 688113,
+      "nonpadding_positions": 32,
+      "raw_training_text_sha_and_token_ids": "PASS"
+    },
+    {
+      "parent_id": "doc134400",
+      "window_key": "71f3ae248f97eebc97c68b16f76f2584487655a9d91718dc28f913ef4814e743",
+      "shard": 3,
+      "row_in_shard": 156775,
+      "nonpadding_positions": 32,
+      "raw_training_text_sha_and_token_ids": "PASS"
+    },
+    {
+      "parent_id": "doc97223",
+      "window_key": "5b03eefaf21bd65239098bcbd7ed07db5d689118f44c2438ddcc0257e8d3a101",
+      "shard": 3,
+      "row_in_shard": 160675,
+      "nonpadding_positions": 32,
+      "raw_training_text_sha_and_token_ids": "PASS"
+    }
+  ]
+}

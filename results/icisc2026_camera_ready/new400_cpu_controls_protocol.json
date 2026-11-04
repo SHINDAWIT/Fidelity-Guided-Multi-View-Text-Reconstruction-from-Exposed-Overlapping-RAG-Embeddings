@@ -1,0 +1,205 @@
+{
+  "schema": "icisc-new400-cpu-feedback-controls-v1",
+  "status": "FROZEN",
+  "created_at_kst": "2026-11-04T19:10:31.837486+09:00",
+  "classification": "Separately frozen post-hoc mechanistic extensions on the existing400; not preregistration or new independent samples",
+  "source_archive": "feedback/ICISC_2026_replay_delivery_full_local_rc.zip",
+  "source_archive_sha256": "c0eacc2345966cae76eb97f808c404fcf906aadd4a4ecd851bef7a1a5c3457a8",
+  "source_files_sha256": {
+    "LICENSES.md": "a9b508cfc34a4a08d995c563f6470f3e909f3e4dbfc7968c91b69759bf8de791",
+    "README.md": "7569faf6625d39aeace8023eb0464b36a4fdcb52a006b126178c22d00b5123f4",
+    "code/c50_code_bundle.manifest.json": "0935f1bc4523484ad2fb22b4e70542fef2cb2c71495632898a0cc0c609931a3a",
+    "code/c50_code_bundle.tar.gz": "a0b84f8f24179836338b534f44f9cab3ed2a9a082d791852761688cbd775646f",
+    "code/evaluation_code.manifest.json": "43159196d5b87819b4b0ec9953dbc1ecda8606c9d901b05bab209469879b791a",
+    "code/evaluation_code.tar.gz": "a5f4b181bcf0e96000668b8ef59583e4c860aafcf727d7a545c1754c4922f3ad",
+    "config/frozen_configuration.json": "f2866ede8ce8bb432a003e75faa2bf38fea737d89c3c858df958da96431e207b",
+    "config/source_completion_seal.json": "cd7bcc6f511a032d08a76df509dc7efa881e4d9eed2064767e8b4a725b2fe84e",
+    "data/candidates_minimal.jsonl": "1cc24b4be5409f8e0c2f8a328a270176a4eec0fbe8bb94046f439d21e6cf6294",
+    "data/cohort_minimal.json": "7fa3432c2ca8e01ffea9839684e2811216d81a7dffac5068aba52a40d8556c1d",
+    "expected/evaluation.json": "101c6cbbad4051b30a6091a06f0f0b7ca6632a25107ffbc710f491156e270d1a",
+    "manifest.json": "bdcfddf8d92c65d8821b836994b7e5057f1c49d5fed036af789d8549d2af8af7",
+    "replay_new400.py": "851d5b8662d9d276a3e4bed618e035482afd08e2badea71b80058102e4185609"
+  },
+  "reference_manuscript": "feedback/ICISC_2026_revised_v10.docx",
+  "reference_manuscript_sha256": "beaf13dcd7827272ce3e696cbabac366d81e59b749ee465fc8bc89e77e62e53f",
+  "datasets": [
+    "nq",
+    "msmarco"
+  ],
+  "documents_per_dataset": 200,
+  "components_per_dataset": 200,
+  "source_tokens": 151,
+  "candidate_records": 6800,
+  "correction_steps": 50,
+  "sequence_beam_width": 8,
+  "geometry": {
+    "G15": {
+      "content_tokens": 31,
+      "stride": 15,
+      "windows": 9,
+      "overlap_tokens": 16
+    },
+    "G20": {
+      "content_tokens": 31,
+      "stride": 20,
+      "windows": 7,
+      "overlap_tokens": 11
+    }
+  },
+  "m1": {
+    "geometries": [
+      "G15",
+      "G20"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "seed_domain": "icisc-cpu-new400-controls-20261104",
+    "seed_key": [
+      "DOMAIN",
+      "score_reassignment",
+      "seed",
+      "dataset",
+      "geometry",
+      "component_id",
+      "parent_id"
+    ],
+    "seed64": "first8 SHA256(canonical JSON) bytes, big-endian",
+    "rng": "NumPy PCG64; one permutation(arange(K,dtype=int64)) per keyed document/geometry/seed",
+    "assignment": "assigned_score[j] = original_score[permutation[j]]; keep candidates/order/geometry fixed",
+    "fidelity_tie_tolerance": 1e-12,
+    "multiplicity_not_two_owner": "lowest window index; selected null omitted",
+    "primary_comparator": "original FC-F minus within-document mean recovery across all20 reassigned-score FC-F predictions",
+    "expected_seed_document_geometry_rows": 16000,
+    "best_seed_selection_allowed": false,
+    "identity_permutations_allowed": true
+  },
+  "progressive": {
+    "geometries": [
+      "G15"
+    ],
+    "policies": [
+      "left",
+      "fidelity"
+    ],
+    "method_names": [
+      "cp_p_l",
+      "cp_f"
+    ],
+    "overlap_tokens": 16,
+    "max_boundary_shift": 2,
+    "deviation_cost": 0.5,
+    "tie_tolerance": 1e-12,
+    "estimator": "existing accumulated-output progressive_policy_assembly, unchanged algorithm incl three-way endpoint guard",
+    "fidelity_proxy": "previous original window score vs right original window score, not a new score of accumulated output",
+    "note": "Same procedure with different ownership; subsequent boundary traces can differ through accumulated output",
+    "g20_excluded_reason": "Avoid changing legacy endpoint/geometry semantics; no CP cross-stride claim",
+    "expected_document_method_rows": 800,
+    "primary_comparator": "CP-F minus matched CP-P-L token recovery"
+  },
+  "metrics": {
+    "primary": "token-ID Levenshtein exact matched reference tokens /151",
+    "secondary": [
+      "substitution_count",
+      "prediction_insertion_count",
+      "reference_deletion_count",
+      "edit_distance",
+      "document_exact",
+      "prediction_length"
+    ],
+    "references": "evaluation only, never seed/assembly/ownership/search input",
+    "failure": "Record failures and full denominators; any missing/failed method suppresses complete-family claims; no imputation or FC fallback"
+  },
+  "inference": {
+    "family_size": 6,
+    "bootstrap_draws": 100000,
+    "alpha": 0.05,
+    "adjusted_confidence": 0.9916666666666667,
+    "quantiles": [
+      0.004166666666666667,
+      0.9958333333333333
+    ],
+    "numpy_quantile_method": "linear",
+    "bootstrap_seed": 20261104,
+    "dataset_seed": "bootstrap_seed + dataset index",
+    "resample_unit": "sorted component IDs (unique1/doc), same draws jointly across contrasts in a corpus",
+    "batch_size": 512,
+    "difference_units": "percentage points",
+    "seed_replicates_are_independent_samples": false,
+    "keep_separate_from_existing_primary12": true,
+    "secondary_contrasts": "descriptive, no added significance claims"
+  },
+  "execution": {
+    "gpu": false,
+    "cpu_affinity_count": 1,
+    "nice": 19,
+    "address_space_limit_bytes_per_process": 4294967296,
+    "cpu_seconds_limit": 1800,
+    "wall_seconds_limit": 2400,
+    "remote_parent": null,
+    "deadline_kst": "2026-11-04T22:00:00+09:00",
+    "target": "local_workspace_cpu",
+    "shared_h100_compute_used": false
+  },
+  "outputs": [
+    "input_validation.json",
+    "m1_predictions.jsonl",
+    "progressive_predictions.jsonl",
+    "per_document_metrics.jsonl",
+    "contrasts.json",
+    "summary.csv",
+    "summary_ko.md",
+    "completion_seal.json"
+  ],
+  "limits": [
+    "does not prove checkpoint training-disjointness",
+    "one matched encoder/inverter only",
+    "does not cover all filtered-out documents",
+    "not equal-information/equal-compute overlap experiment",
+    "CP restricted to G15",
+    "post-hoc same400 reuse, no increase in independent N",
+    "no new inversion or embedding generation"
+  ],
+  "analysis_code_sha256": {
+    "cpu_common.py": "38448ceac80f793a9552de70959c7172c62a2ca8abb4ef1183d08acd9cf22144",
+    "score_control.py": "a174b88a6b70f256ada15a054d565554212ad3cfddddfc7195c77d3d7509e875",
+    "progressive_control.py": "a482063c5d266042fe4ac369766138fea0f7780d87dfb3a99cddbf029efc5805",
+    "cpu_statistics.py": "55526394ead7c61630e61e94b40881308d805c65aee32ad4c3b972e3dee98922",
+    "run_cpu_feedback.py": "e345c4bfbdc86f17c5edc401cffd1f30a9f846bbc4a0f02592a2100392b1fe53"
+  },
+  "test_code_sha256": {
+    "test_cpu_common.py": "7cdf76c22378288f63d26b088c6691fb638e64d85f76078c8c612426d5808dd1",
+    "test_cpu_runner.py": "1bc71d00a84235d087f8f0dc36643c55e205315150257b3fab1ce1bf3caa6ce0",
+    "test_score_control.py": "17f60cbc09e8a53bec82899313a5f994ad996766e54c5796b66ef4d1e6d5a8ac",
+    "test_progressive_control.py": "9fcc46f2a54b6c3dcbfa840f653f0c4b8f20733ddf76a1ba4d787948fea62cf5",
+    "test_cpu_statistics.py": "34ae423d9765a3f7117442eda629f49c91534d58e474c79f83fd84b10af4e768"
+  },
+  "test_report_sha256": "4669b04a66fe27af74b22bd0d9a375461b768c7881d0639da34e92a12440b626",
+  "verification": {
+    "tests_passed": 40,
+    "code_review": "APPROVE",
+    "protocol_review": "APPROVE",
+    "ruff_core_import_syntax_checks": "PASS",
+    "python310_ast": "PASS"
+  },
+  "frozen_at_kst": "2026-11-04T19:24:19.275764+09:00"
+}

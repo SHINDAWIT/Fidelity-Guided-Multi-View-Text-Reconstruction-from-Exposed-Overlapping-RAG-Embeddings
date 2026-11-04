@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "fresh_directory": true,
+  "scientific_outputs_exact_match": [
+    "input_validation.json",
+    "m1_predictions.jsonl",
+    "progressive_predictions.jsonl",
+    "per_document_metrics.jsonl",
+    "contrasts.json",
+    "summary.csv",
+    "summary_ko.md",
+    "progress.json"
+  ],
+  "result_except_elapsed_exact_match": true,
+  "replay_seal_verified": true,
+  "replay_elapsed_seconds": 57.01459819008596,
+  "runtime": {
+    "cpu_affinity": [
+      0
+    ],
+    "cuda_visible_devices": "",
+    "nice": 19,
+    "numpy": "1.26.4",
+    "platform": "Linux-6.17.0-1014-nvidia-aarch64-with-glibc2.39",
+    "python": "3.11.16 (main, Aug 27 2026, 14:37:14) [GCC 14.3.0]"
+  },
+  "gpu_used": false,
+  "protocol_sha256": "617f5153c2dd1ad71ae0c7808321dcc4bf38de74813b76984b490db4a054d762"
+}

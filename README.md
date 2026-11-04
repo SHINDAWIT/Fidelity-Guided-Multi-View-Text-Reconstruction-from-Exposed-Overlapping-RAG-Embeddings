@@ -1,4 +1,14 @@
 # Fidelity-Guided Multi-View Text Reconstruction
+
+<!-- CAMERA_READY_RELEASE -->
+## Camera-ready materials (4 November 2026)
+
+The accepted paper's current version is **v20**. [Camera-ready PDF](paper/ICISC_2026_paper_52_camera_ready_v20.pdf) · [LaTeX source ZIP](paper/ICISC_2026_paper_52_camera_ready_v20_source.zip)
+
+The camera-ready release includes [cached-token CPU replay archives](replay/releases/README.md), [latest controls and training-input exclusion analyses](results/icisc2026_camera_ready/README.md), and the earlier [frozen 400-passage primary results](results/icisc2026_revision_v10/). The full follow-up archive contains cached reference/reconstructed token IDs, fidelity scores, passage identifiers, configuration, executable evaluation code, and sealed expected results. Model weights and embedding arrays are not bundled.
+
+The paragraphs below document the earlier v10 snapshot. Their statements that cached token payloads are withheld describe that earlier snapshot; the camera-ready archives above now supply the released follow-up and control payloads. The original 60-passage full-sequence bundle remains separately retained; selected original-study code and aggregate results are public. Cached replay does not rerun inversion, establish historical training disjointness, or validate another encoder--inverter pair.
+
 ## from Exposed Overlapping RAG Embeddings
 
 노출된 중첩 RAG 임베딩에서 얻은 여러 복원 결과를 fidelity로 선택·결합하고, 실제 조립 출력에서 효과와 한계를 검증한 연구입니다.

@@ -1,3 +1,7 @@
+# Current camera-ready replay
+
+Use [the released cached-token bundles](../replay/releases/README.md) for follow-up and additional-control CPU replay, and [current analysis records](../results/icisc2026_camera_ready/README.md) for training-input exclusion sensitivities. These extend the historical v10-only instructions below. Statements below about withheld follow-up token payloads apply only to that earlier snapshot.
+
 # 실행 환경과 재현 범위
 
 [처음으로](../README.md) · [실험](EXPERIMENTS.md) · [새 400구간 replay](../replay/new400/README.md)
