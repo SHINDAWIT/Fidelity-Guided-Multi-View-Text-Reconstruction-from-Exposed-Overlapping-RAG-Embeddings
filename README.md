@@ -1,88 +1,62 @@
-# Fidelity-Guided Multi-View Text Reconstruction
+# Fidelity-Guided Multi-View Text Reconstruction from Exposed Overlapping RAG Embeddings
 
-<!-- CAMERA_READY_RELEASE -->
-## Camera-ready materials (4 November 2026)
+[English](README.en.md) · [최종 논문 v21](paper/ICISC_2026_paper_52_camera_ready_v21.pdf) · [LaTeX 소스](paper/ICISC_2026_paper_52_camera_ready_v21_source.zip) · [재현 안내](docs/REPRODUCIBILITY.md)
 
-The accepted paper's current version is **v21**. [Camera-ready PDF](paper/ICISC_2026_paper_52_camera_ready_v21.pdf) · [LaTeX source ZIP](paper/ICISC_2026_paper_52_camera_ready_v21_source.zip)
+ICISC 2026 채택 논문 52의 코드·실험 결과·캐시 기반 재현 자료입니다. 독립적으로 역변환한 겹치는 텍스트 창을 결합할 때, 각 원래 창의 임베딩 cosine similarity를 공유 내용의 선택 신호로 사용합니다. 새로운 inverter나 신뢰도 모델을 학습하지 않습니다.
 
-The camera-ready release includes [cached-token CPU replay archives](replay/releases/README.md), [latest controls and training-input exclusion analyses](results/icisc2026_camera_ready/README.md), and the earlier [frozen 400-passage primary results](results/icisc2026_revision_v10/). The full follow-up archive contains cached reference/reconstructed token IDs, fidelity scores, passage identifiers, configuration, executable evaluation code, and sealed expected results. Model weights and embedding arrays are not bundled.
+## 연구와 주요 결과
 
-The paragraphs below document the earlier v10 snapshot. Their statements that cached token payloads are withheld describe that earlier snapshot; the camera-ready archives above now supply the released follow-up and control payloads. The original 60-passage cached-token replay bundle is also public in `replay/releases/`, alongside the follow-up and control archives. Cached replay does not rerun inversion, establish historical training disjointness, or validate another encoder--inverter pair.
+원래 NQ60 연구와 별도 분석 계획을 고정한 NQ200＋MS MARCO200 후속 연구는 서로 다른 표본입니다. 두 연구의 표본 수를 합쳐 통계적 근거로 사용하지 않습니다.
 
-## from Exposed Overlapping RAG Embeddings
+- 원래 NQ60: FC–F의 source-token recovery는 FC–L의 95.87%에서 98.59%로 증가했습니다. 같은 후보에서 222개 위치를 더 복구했고, 전체 edit 수는 415에서 137로 감소했습니다. 기전·ownership 분석은 사후 탐색 분석입니다.
+- 후속 400개: 같은 후보를 사용하는 FC–R 및 Center 대비 8개 비교 모두에서 양의 차이를 지지했습니다. NO까지 포함한 주 12개 비교 중 11개가 양의 구간이며, NQ/G20 대 NO 비교는 불확실합니다.
+- 토큰 복구율 증가가 완전한 passage 복구 수의 증가를 보장하지 않습니다. CP는 복구율과 삽입·edit 사이의 상충 관계를 보입니다.
 
-노출된 중첩 RAG 임베딩에서 얻은 여러 복원 결과를 fidelity로 선택·결합하고, 실제 조립 출력에서 효과와 한계를 검증한 연구입니다.
+| Corpus / stride | FC–F | FC–R | Center | NO |
+| --- | ---: | ---: | ---: | ---: |
+| NQ / 15 | 98.19% | 96.26% | 95.73% | 96.71% |
+| NQ / 20 | 96.98% | 96.23% | 95.99% | 96.71% |
+| MS MARCO / 15 | 86.69% | 81.76% | 79.22% | 82.23% |
+| MS MARCO / 20 | 84.21% | 81.91% | 80.72% | 82.23% |
 
-[v10 논문 PDF](paper/ICISC_2026_revised_v10.pdf) · [실험과 결과](docs/EXPERIMENTS.md) · [재현 안내](docs/REPRODUCIBILITY.md) · [구현 안내](docs/IMPLEMENTATION.md) · [English](README.en.md)
+수치는 source-token recovery입니다. 창 길이는 31, source span은 151이며 G15/G20/NO의 벡터 수는 9/7/5입니다. NO 비교는 동일 계산량에서 overlap만 바꾼 인과 비교가 아닙니다.
 
-**논문 상태:** ICISC 2026 채택. v10 개정 원고와 재현 자료를 제공합니다.
+## 공개 자료
 
-## 핵심 결과
+- [원래 60개·후속 400개·추가 대조군 재현 패키지](replay/releases/README.md): reference/reconstructed token IDs, fidelity 점수, passage ID, 설정, 코드, 기대 출력.
+- [주 400개 결과](results/icisc2026_revision_v10/): 주 12대조, 집계, runtime, G30 진단. 폴더명의 v10은 결과가 처음 정리된 버전이며 현재 논문은 v21입니다.
+- [최신 대조군·학습 입력 제외 분석](results/icisc2026_camera_ready/README.md): 동일 표본의 progressive/점수 재배정 분석과 별도 392개·388개 민감도 분석.
+- [공개 파일 상태·해시](replay/releases/release_status.json), [실험 설명](docs/EXPERIMENTS.md), [자료 출처와 범위](NOTICE.md).
 
-별도로 고정한 NQ 200개와 MS MARCO 200개의 151-token 구간에서 G15, G20, no-overlap 정책을 비교했습니다. GTR-T5-base와 공개 GTR/NQ Vec2Text inverter/corrector를 사용하고, correction 50·beam 8 조건에서 후보 6,800개와 method-document 출력 3,600개를 완성했습니다. 생성 실패는 없었습니다.
+`local_rc` 파일명과 패키지 안의 과거 `uploaded: false` 필드는 공개 전 검증 당시의 기록입니다. 현재 공개 여부는 위 release status를 기준으로 합니다.
 
-| corpus / geometry | FC–F | FC–R | Center | FC–L | NO |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| NQ / G15 | **98.19%** | 96.26% | 95.73% | 96.02% | 96.71% |
-| NQ / G20 | **96.98%** | 96.23% | 95.99% | 96.20% | 96.71% |
-| MS MARCO / G15 | **86.69%** | 81.76% | 79.22% | 79.01% | 82.23% |
-| MS MARCO / G20 | **84.21%** | 81.91% | 80.72% | 80.41% | 82.23% |
+## 검증과 재현
 
-FC–F는 같은 저장 후보·좌표·crop·동률 규칙을 사용하는 FC–R과 Center보다 네 corpus/geometry 셀 모두에서 높았습니다. 사전에 고정한 12개 paired contrast 중 11개의 다중비교 보정 신뢰구간이 양수였습니다. NQ/G20의 FC–F−NO는 +0.2748%p, 보정 구간 [−0.7384,+1.3411]로 양의 우위가 확정되지 않았습니다.
+저장소 루트에서 Python 표준 라이브러리로 공개 파일과 집계를 검산합니다.
 
-이 결과는 테스트한 GTR/Vec2Text 조합에서 fidelity 기반 ownership selection을 지지합니다. G15/G20/NO는 각각 9/7/5개 vector를 사용하므로 overlap 자체의 동일 예산 인과효과를 뜻하지 않습니다.
-
-## 역사적 60구간 분석
-
-기존 NQ 60구간 분석은 기전과 progressive assembly의 상충관계를 보여주는 별도 결과로 유지합니다.
-
-| 고정 좌표 방식 | 정확히 맞춘 정답 위치 | 토큰 복원율 | 총 편집량 |
-| --- | ---: | ---: | ---: |
-| FC–L | 7,823 / 8,160 | 95.87% | 415 |
-| FC–F | 8,045 / 8,160 | **98.59%** | **137** |
-
-동일 표본의 사후 분석에서 FC–F는 FC–L보다 정답 위치를 222개 더 복원했습니다. CP–F는 FC–F보다 16개 위치를 더 복원했지만 삽입과 총 편집량이 늘고 완전일치 구간이 줄었습니다. 새 400구간 확인 실험과 이 역사적 결과는 합산하지 않습니다.
-
-## 재현과 공개 자료
-
-- [새 400구간 결과](results/icisc2026_revision_v10/)에는 공개 가능한 집계·paired contrast·runtime·사후 G30 진단을 정리합니다.
-- `python3 tools/verify_revision_results.py`는 새 400구간 집계·12개 대조·파일 해시를 검산합니다.
-- [새 400구간 replay](replay/new400/README.md)는 공개 evaluator·설정·기대 집계와, 별도로 보유한 local full sequence bundle을 명시적으로 제공했을 때 assembly와 고정 분석을 확인하는 절차를 설명합니다.
-- `python3 tools/verify_summary.py`는 역사적 60구간 공개 집계의 산술과 파일 일관성을 확인합니다.
-- 모델 가중치와 외부 corpus 자체는 저장소에 재배포하지 않습니다.
-
-공개 저장소만으로는 benchmark reference/candidate token payload를 제공하지 않으므로 full sequence replay가 실행되지 않습니다. 로컬 full bundle을 사용한 격리 replay는 통과했지만, 이 절차는 inversion을 다시 실행하거나 checkpoint 학습자료 비중복을 증명하지 않습니다.
-
-## 구현에서 다룬 문제
-
-| 문제 | 처리 | 코드 |
-| --- | --- | --- |
-| 원문 token slice와 문자열 재토큰화의 불일치 | 토큰 ID, EOS/PAD, 입력 위치 검증 | [chunking.py](src/overlap_poc/chunking.py#L226), [reconstruction.py](src/overlap_poc/reconstruction.py#L229) |
-| 중첩 출력의 중복·경계 어긋남 | 고정 좌표 및 제한된 progressive 결합, null·tie·triple coverage 처리 | [stage5d_assembly.py](src/overlap_poc/stage5d_assembly.py#L163), [stage6a_source_free_assembly.py](src/overlap_poc/stage6a_source_free_assembly.py#L235) |
-| 복원율이 삽입 오류를 직접 벌점화하지 않음 | 복원율과 S/I/D, edit, exact-span을 분리 보고 | [diagnostics.py](src/overlap_poc/diagnostics.py) |
-| 다른 실행의 cache 혼용 위험 | 실행 identity와 completed-key 검증 | [stage6c_strong.py](src/overlap_poc/stage6c_strong.py#L149) |
-
-결합 단계는 복원 결과·fidelity·알려진 순서와 geometry만 사용합니다. 정답 원문은 입력 검증과 사후 평가·진단에서만 사용합니다.
-
-## 저장소 구성
-
-```text
-paper/ICISC_2026_revised_v10.pdf  현재 공개 원고
-docs/                              실험·구현·재현 범위
-results/icisc2026_revision_v10/   새 400구간 공개 결과
-replay/new400/                    새 400구간 sequence replay
-src/, scripts/, configs/          연구 구현 snapshot
-tests/                            합성 입력 중심 테스트
-results/summary.json              역사적 60구간 집계
-tools/verify_summary.py           역사적 집계 검산
+```bash
+python3 tools/verify_summary.py
+python3 tools/verify_revision_results.py
+python3 tools/verify_camera_ready_release.py
 ```
 
-## 현재 한계
+캐시 기반 전체 재현은 Python 3.11, NumPy 1.26.4, PyYAML 6.0.3 환경에서 실행했습니다.
 
-- 확인 실험은 하나의 matched GTR/Vec2Text encoder–inverter pair에 한정됩니다.
-- checkpoint의 실제 학습자료와 평가 자료의 비중복은 확립되지 않았습니다.
-- 역사적 tokenizer filter 탈락 159개 전체, 특히 overflow 92개의 성능은 평가하지 않았습니다.
-- 약한 공격자 조건, 상용 RAG 환경, 동등 관측 조건의 다른 inversion 연구 baseline은 미검증입니다.
-- 동일 vector 수 G30 사후 진단도 정보량과 decoder work까지 같게 만든 실험은 아닙니다.
+```bash
+python -m pip install -r replay/new400/requirements.txt
+python replay/new400/replay.py --bundle replay/releases/ICISC_2026_replay_delivery_full_local_rc.zip
+```
 
-[자세한 결과와 해석](docs/EXPERIMENTS.md) · [재현 수준](docs/REPRODUCIBILITY.md) · [자료 범위](NOTICE.md)
+빠른 검사에는 `--quick`을 덧붙입니다. 나머지 세 패키지의 독립 실행 명령은 [재현 안내](docs/REPRODUCIBILITY.md)와 [패키지별 안내](replay/releases/README.md)에 있습니다. 캐시 재현에는 GPU, 모델 다운로드, 새로운 embedding/inversion이 필요하지 않습니다.
+
+## 표·그림별 근거
+
+[26개 표·2개 그림의 공개 근거 지도](docs/MANUSCRIPT_EVIDENCE_MAP.md)에서 캐시 재현, 수치 기록, 수작업 설정 설명의 범위를 구분했습니다. [원래 연구의 부록 보강 기록](results/original_supporting_records/README.md)에는 표 9·14·16의 보관 결과를 공개합니다.
+
+## 학습 데이터와 해석 범위
+
+주 결과는 고정된 400개 전체 표본입니다. 별도의 공개 입력 일치 감사에서 확인된 NQ 부모 문서를 모든 방법·geometry에서 동일하게 제외하여 train-only 392개, train+dev 388개 민감도 결과를 제공합니다. 감사 범위는 현재 공개 NQ-DPR train 7개 shard 중 4개와 dev 2개입니다. 과거 checkpoint 학습 데이터 전체와의 비중복을 증명하지 않습니다.
+
+하나의 English GTR–Vec2Text pipeline, 짧은 창, 알려진 순서·geometry·encoder/inverter와 호환되는 노출 embedding 조건을 평가했습니다. 다른 모델에 대한 일반화, 필터 탈락 전체, 동일 자원에서 overlap 자체의 효과는 확립하지 않았습니다. 캐시 재현 성공은 새 inversion이나 독립 데이터의 새 실험 성공과 구분합니다.
+
+[Post-submission audit](docs/POST_SUBMISSION_AUDIT.md) · [Experiment inventory](docs/EXPERIMENT_INVENTORY.md)

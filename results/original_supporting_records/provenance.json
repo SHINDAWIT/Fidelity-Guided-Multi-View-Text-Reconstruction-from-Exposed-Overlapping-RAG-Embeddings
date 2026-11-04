@@ -1,0 +1,53 @@
+{
+  "schema": "icisc-original-supporting-records-v1",
+  "records": [
+    {
+      "public_file": "perfect_input_pre_freeze.json",
+      "retained_source": "stage5b_plan2_holdout/stage5b_pre_perfect_reassembly_control.json",
+      "retained_sha256": "e8eec90ad5914c5ba89541ec9c4117b93ec22b3066c193d0194ea5463f04a6b0",
+      "published_sha256": "55026afa81d11b8f8ad67be05314c0f20bbf08acfcdbcd1d843eb0e625bfae08",
+      "transformations": [
+        "author-workspace absolute path values replaced with retained-local-artifact:<basename>",
+        "JSON formatting"
+      ],
+      "scientific_content_preserved": true,
+      "scope": "Retained numerical/provenance record; no fresh experiment or table-generator execution."
+    },
+    {
+      "public_file": "traceback_sequence_summary.json",
+      "retained_source": "claim_b_20260915/analysis/sequence_run_codefix/sequence_summary.json",
+      "retained_sha256": "1eb1d1fe29806acace899871bbdbaf9a7551b2e41fd867954539fe55b874eff8",
+      "published_sha256": "1eb1d1fe29806acace899871bbdbaf9a7551b2e41fd867954539fe55b874eff8",
+      "transformations": [
+        "author-workspace absolute path values replaced with retained-local-artifact:<basename>",
+        "JSON formatting"
+      ],
+      "scientific_content_preserved": true,
+      "scope": "Retained numerical/provenance record; no fresh experiment or table-generator execution."
+    },
+    {
+      "public_file": "traceback_representations.json",
+      "retained_source": "claim_b_20260915/analysis/representations_reproduction.json",
+      "retained_sha256": "8c486b57121c3e22b120c0249ff038839b585607679da902038e365c0a99fc0c",
+      "published_sha256": "8c486b57121c3e22b120c0249ff038839b585607679da902038e365c0a99fc0c",
+      "transformations": [
+        "author-workspace absolute path values replaced with retained-local-artifact:<basename>",
+        "JSON formatting"
+      ],
+      "scientific_content_preserved": true,
+      "scope": "Retained numerical/provenance record; no fresh experiment or table-generator execution."
+    },
+    {
+      "public_file": "mapping_bounds_summary.json",
+      "retained_source": "claim_b_closeout_20260916/analysis/mapping_bounds_summary.json",
+      "retained_sha256": "549018499725bfdef4535318fdfa0b17cab44347f3622449f7117793ebea9acd",
+      "published_sha256": "549018499725bfdef4535318fdfa0b17cab44347f3622449f7117793ebea9acd",
+      "transformations": [
+        "author-workspace absolute path values replaced with retained-local-artifact:<basename>",
+        "JSON formatting"
+      ],
+      "scientific_content_preserved": true,
+      "scope": "Retained numerical/provenance record; no fresh experiment or table-generator execution."
+    }
+  ]
+}

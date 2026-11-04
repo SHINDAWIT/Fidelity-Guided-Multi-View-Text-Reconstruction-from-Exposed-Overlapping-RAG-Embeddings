@@ -79,4 +79,8 @@ FC–L−FC–F ownership 비교는 같은 최종 60구간에 대한 사후 분�
 - tokenizer filter 탈락 159개 전체와 overflow 92개의 reconstruction 성능은 평가하지 않았습니다.
 - G15/G20/NO 비교는 vector 수와 관측량이 달라 overlap의 순수한 동일 예산 효과가 아닙니다.
 - 약한 공격자 조건, unknown encoder/geometry, 상용 RAG 시스템은 실증하지 않았습니다.
-- 공개 checkout은 evaluator·설정·기대 집계를 제공하고 sequence payload는 포함하지 않습니다. 별도 local full bundle replay는 조립·평가 parity를 확인하며 inversion을 재실행하지 않습니다.
+- 공개 checkout은 [캐시 토큰 패키지](../replay/releases/README.md)와 evaluator·설정·기대 결과를 제공합니다. 재현 명령은 저장된 후보의 조립·평가를 재실행하며 inversion은 새로 실행하지 않습니다.
+
+## 전체 실험의 역할과 완료 상태
+
+[실험 목록과 완료·중단 구분](EXPERIMENT_INVENTORY.md), [표·그림별 공개 근거](MANUSCRIPT_EVIDENCE_MAP.md), [공개 재현 안내](REPRODUCIBILITY.md)를 함께 제공합니다. 추가 x6/x7/x9의 아홉 job은 공개 additional replay에 들어 있습니다. 이전 고정 표본의 correction10/20/50 진단을 새로운 x9c 확인 집단의 correction10 결과와 혼동하지 않습니다.

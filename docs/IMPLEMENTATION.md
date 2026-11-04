@@ -18,7 +18,7 @@
 
 [Vec2TextBackend](../src/overlap_poc/reconstruction.py#L175)는 공개 pretrained inverter/corrector를 호출하는 adapter입니다. 후보 생성·교정·sequence-beam 검색·cosine 순위는 기존 라이브러리의 기능입니다.
 
-generate_final_sbeam_candidate_pools는 기존 최종 후보를 관찰하고 공개 Top-1과 token-ID 일치를 요구하는 계약을 둡니다. Candidate에는 복원문, content IDs, local_score와 추론 조건이 저장됩니다. 실제 후보·복원문·배열 파일은 이 공개본에 포함하지 않았습니다.
+generate_final_sbeam_candidate_pools는 기존 최종 후보를 관찰하고 공개 Top-1과 token-ID 일치를 요구하는 계약을 둡니다. Candidate에는 복원문, content IDs, local_score와 추론 조건이 저장됩니다. 원래 60개·후속 400개·추가 대조군의 reference/reconstructed token IDs와 점수는 [공개 캐시 패키지](../replay/releases/README.md)에 포함되어 있습니다. 전체 corpus, model weights, embedding 배열은 배포하지 않습니다.
 
 **기존 점수:** 복원문을 다시 임베딩한 값과 해당 목표 임베딩 사이의 cosine 일치도입니다. 하나의 복원문 전체에 대한 점수이며 토큰별 정답 확률이나 새로 학습한 신뢰도 점수가 아닙니다.
 

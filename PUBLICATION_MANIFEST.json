@@ -1,7 +1,7 @@
 {
-  "schema": "icisc-publication-manifest-v3",
+  "schema": "icisc-publication-manifest-v4",
   "date": "2026-11-04",
-  "scope": "Camera-ready v21, original60 cached-token sequence replay, 400-passage follow-up replay, additional controls and known-public-input exclusion analyses. Fresh embedding/inversion and model weights are not bundled.",
+  "scope": "Frozen v21 manuscript, original60/main400/additional cached replay, training-input exclusions, post-submission publication-integrity tools and audit documentation. Cached replay does not rerun inversion.",
   "files": [
     {
       "path": ".gitignore",
@@ -10,18 +10,18 @@
     },
     {
       "path": "NOTICE.md",
-      "bytes": 2208,
-      "sha256": "ffd1ebd2cca574122e53b7cec71ec1839b8e62964e83a3342520edb93243dca7"
+      "bytes": 1779,
+      "sha256": "6d88f2d55d8a1213abfd7fe53d8fe219b56cbf6228fb8a8a646b078a7b25df70"
     },
     {
       "path": "README.en.md",
-      "bytes": 5047,
-      "sha256": "3df9c7f051f2dc803efdca4843db84bbf0f0bb93e344e7958b0051e518d6438b"
+      "bytes": 4937,
+      "sha256": "7cc96f255706afa36549561f4148abf60976999745c9a034de18cee2bdf727cc"
     },
     {
       "path": "README.md",
-      "bytes": 7287,
-      "sha256": "04ab1e731f9139efb38c864fe2691424af65331c230a9cb15427f4af83b271bc"
+      "bytes": 5174,
+      "sha256": "9606d7f734cd80fc69f3e0d50458f7b8991be51ea0e1944b103f3b15ae69b348"
     },
     {
       "path": "SOURCE_MANIFEST.json",
@@ -75,13 +75,28 @@
     },
     {
       "path": "docs/EXPERIMENTS.md",
-      "bytes": 5344,
-      "sha256": "909bd118b7f9e780f223821cec0b5377ba2a67a628e0a7a8199ac12549600779"
+      "bytes": 5821,
+      "sha256": "4ddf069e25621ebb187d2b37d9a04a217882920daaef40e721f79e7ec150a7be"
+    },
+    {
+      "path": "docs/EXPERIMENT_INVENTORY.md",
+      "bytes": 3438,
+      "sha256": "4844f1171962693833cdbdeb7dc77f0e3ec5d5d036e12429daa6eaa5ebaa05e1"
     },
     {
       "path": "docs/IMPLEMENTATION.md",
-      "bytes": 6956,
-      "sha256": "2d8a02e9ddb1d9696be46f635f11693dcab6edf1e5b3b028b6bf43a6eb4d1071"
+      "bytes": 7125,
+      "sha256": "77dc90cc06de6650c20035779ea565a6856bea96ded81fa556201747eaa6c757"
+    },
+    {
+      "path": "docs/MANUSCRIPT_EVIDENCE_MAP.md",
+      "bytes": 8377,
+      "sha256": "67fe53884f659e79ebe36449e81e558c79cf06d6bfa8ebd18f17001dbb321754"
+    },
+    {
+      "path": "docs/POST_SUBMISSION_AUDIT.md",
+      "bytes": 4184,
+      "sha256": "a79a86a391f3d0f5253729ff9808ff43c0b0abaae9f11ca254877fbd2c05f132"
     },
     {
       "path": "docs/PROJECT_SUMMARY.ko.md",
@@ -90,8 +105,28 @@
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
-      "bytes": 3949,
-      "sha256": "49676ca556fd8c76504142c180232926d7d6f6561cfcaace8506ba1db96d5be8"
+      "bytes": 6833,
+      "sha256": "262aa793755ec842a9501b8f455e2dbb0c4ec73ef6c0a496d63e2a696887563b"
+    },
+    {
+      "path": "docs/audit/2026-11-04/cached_replay_audit.json",
+      "bytes": 8366,
+      "sha256": "a81bfc0f586a489c1493728b653352df194c83826e103bca882ed06cacee1e1b"
+    },
+    {
+      "path": "docs/audit/2026-11-04/final_audit.json",
+      "bytes": 5071,
+      "sha256": "2f174b083443706c951ea61cbe24201b5292db4327c7d4080285be0dafb68331"
+    },
+    {
+      "path": "docs/audit/2026-11-04/public_source_build.json",
+      "bytes": 764,
+      "sha256": "83fc3ff1a51410d1291a6b03293679641c93a2da2d13a18b6b1adaa4e844b37e"
+    },
+    {
+      "path": "docs/audit/2026-11-04/training_provenance_audit.json",
+      "bytes": 5004,
+      "sha256": "e2779fb173c26e9d30db310de2e7a618341c3f9c70e732249d0d1d4e36e4eb45"
     },
     {
       "path": "paper/ICISC_2026_paper_52_camera_ready_v20.pdf",
@@ -130,8 +165,8 @@
     },
     {
       "path": "replay/new400/README.md",
-      "bytes": 3272,
-      "sha256": "5434ec2926ad338f9c82915032c6163b159eee4c57b5e76ff54fb4b009b21435"
+      "bytes": 2153,
+      "sha256": "39b2f070a03eaccec85ed7954306ea16a2cd75abf7b339ef3020e48841677465"
     },
     {
       "path": "replay/new400/code/overlap_poc/__init__.py",
@@ -320,13 +355,18 @@
     },
     {
       "path": "replay/releases/README.md",
-      "bytes": 2945,
-      "sha256": "eaf725e2331754acf0ef2ac37b8d6aab07c7271acbf486b78eb57036256f26cb"
+      "bytes": 2954,
+      "sha256": "5e26c5cb5322959f5061262e447b242fe2f07bb291cc4e4b1b2894d8618139f9"
     },
     {
       "path": "replay/releases/historical_local_validation.json",
       "bytes": 3401,
       "sha256": "cfded5d29881853a9b60d8e0ead0340c0052b1ff4e5d2ae5eb63099003974579"
+    },
+    {
+      "path": "replay/releases/release_status.json",
+      "bytes": 2141,
+      "sha256": "3f3888ab55b175df3223a226e4afbba6db1ece86945a5731c42cbd6367319908"
     },
     {
       "path": "requirements.txt",
@@ -335,13 +375,13 @@
     },
     {
       "path": "results/README.md",
-      "bytes": 1721,
-      "sha256": "822247d7e686db05677642a08402ce581a99f09f54b7a669503938d3cf02c76e"
+      "bytes": 2294,
+      "sha256": "cde4df76f399ff3cc066eaaaed9fb2072504cf39499e5a824bd3b147dcc12baf"
     },
     {
       "path": "results/icisc2026_camera_ready/README.md",
-      "bytes": 1137,
-      "sha256": "6af947d1981d0d7527e7aff6ade5b90b04cf4aac34e1394da349e6f703dfdf50"
+      "bytes": 1661,
+      "sha256": "2269d4bc497ab4129ffa7929e50ce787d53a265e287209b4d0f4da16d324e6b7"
     },
     {
       "path": "results/icisc2026_camera_ready/new400_cpu_controls.csv",
@@ -362,6 +402,11 @@
       "path": "results/icisc2026_camera_ready/new400_cpu_controls_replay_validation.json",
       "bytes": 799,
       "sha256": "5a0b0db3a3c86befdeba28bd69186c1f63c756b491f67d4b8f4b6c85c0abe4b3"
+    },
+    {
+      "path": "results/icisc2026_camera_ready/provenance_transformations.json",
+      "bytes": 4525,
+      "sha256": "bad1913df1f5b147cc54f4ff37a1c05c06adc5301f6dc0ec7acd9b3c38d80a97"
     },
     {
       "path": "results/icisc2026_camera_ready/training_data_direct_match_verification.json",
@@ -447,6 +492,36 @@
       "path": "results/icisc2026_revision_v10/study.json",
       "bytes": 2197,
       "sha256": "13b43328d221ea5a69fa569d7b4cea80659c6449d3c446991822b2e10349f330"
+    },
+    {
+      "path": "results/original_supporting_records/README.md",
+      "bytes": 1395,
+      "sha256": "613b948f355fff8031ea78bf5b628614a4f9d92eaeb396ea8963d91836e3d503"
+    },
+    {
+      "path": "results/original_supporting_records/mapping_bounds_summary.json",
+      "bytes": 4412,
+      "sha256": "549018499725bfdef4535318fdfa0b17cab44347f3622449f7117793ebea9acd"
+    },
+    {
+      "path": "results/original_supporting_records/perfect_input_pre_freeze.json",
+      "bytes": 198040,
+      "sha256": "55026afa81d11b8f8ad67be05314c0f20bbf08acfcdbcd1d843eb0e625bfae08"
+    },
+    {
+      "path": "results/original_supporting_records/provenance.json",
+      "bytes": 2697,
+      "sha256": "5a3f76c5ee81d3a2e945ae1e30a2691261eba83563f43216d8cd8061062ee5ba"
+    },
+    {
+      "path": "results/original_supporting_records/traceback_representations.json",
+      "bytes": 30371,
+      "sha256": "8c486b57121c3e22b120c0249ff038839b585607679da902038e365c0a99fc0c"
+    },
+    {
+      "path": "results/original_supporting_records/traceback_sequence_summary.json",
+      "bytes": 21056,
+      "sha256": "1eb1d1fe29806acace899871bbdbaf9a7551b2e41fd867954539fe55b874eff8"
     },
     {
       "path": "results/summary.csv",
@@ -662,6 +737,21 @@
       "path": "tests/test_tokenizer_pairs.py",
       "bytes": 4718,
       "sha256": "a1903a76325f2691faa7a68707fee14051d4108b77ae1b7af6cd4c31c407eb46"
+    },
+    {
+      "path": "tools/check_reference_independence.py",
+      "bytes": 8645,
+      "sha256": "c5c17aa63709c199ac66db5b038448d76dba6fb21467e864a0eaca6c83af3eb6"
+    },
+    {
+      "path": "tools/replay_training_exclusions.py",
+      "bytes": 11334,
+      "sha256": "2c61e6bca293995a08b877529efd08b670a51f6d409cf34cc27c7d01c35d7b2b"
+    },
+    {
+      "path": "tools/verify_camera_ready_release.py",
+      "bytes": 4967,
+      "sha256": "a1abfc13cc0a58ef1e14e92e8e1eee4baf0589336cce0daf601eee390f12686e"
     },
     {
       "path": "tools/verify_revision_results.py",

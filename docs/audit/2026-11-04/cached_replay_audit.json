@@ -1,0 +1,214 @@
+{
+  "schema": "icisc-post-submission-replay-audit-v1",
+  "completed_at_utc": "2026-11-04T15:05:08Z",
+  "status": "PASS_WITH_HISTORICAL_METADATA_NOTE",
+  "public_source": {
+    "clone_url": "https://github.com/SHINDAWIT/Fidelity-Guided-Multi-View-Text-Reconstruction-from-Exposed-Overlapping-RAG-Embeddings.git",
+    "commit": "e361250b997e8cab2398241a7b821cc6b0b4c3ca",
+    "fresh_network_clone": true,
+    "workdir": ".omx/work/icisc-post-submission-replay-20261104/public-clone"
+  },
+  "environment": {
+    "python": "3.11.16",
+    "numpy": "1.26.4",
+    "author_source_root_on_sys_path": false,
+    "cuda_visible_devices": "",
+    "gpu_or_model_calls": false,
+    "notes": "Author source was excluded from the authoritative rerun. A clean audit virtual environment and a workdir-only NumPy package path were used; the published archive code was the only project code executed."
+  },
+  "archives": {
+    "ICISC_2026_original60_cached_replay.zip": {
+      "sha256": "64d65ee5e6a8470b99366af431bf7d4dce2300c67bb46952945f389e5b958eaf",
+      "zip_entries": 43,
+      "path_safety": "PASS",
+      "secret_marker_scan": "PASS",
+      "host_path_scan": "PASS",
+      "manifest": {
+        "files": 37,
+        "status": "PASS"
+      },
+      "command_status": "PASS",
+      "parity": {
+        "passages": 60,
+        "methods_per_passage": 9,
+        "method_rows_checked": 540,
+        "score_fields_per_method": 11,
+        "evaluator_files_exact": 6
+      }
+    },
+    "ICISC_2026_replay_delivery_full_local_rc.zip": {
+      "sha256": "c0eacc2345966cae76eb97f808c404fcf906aadd4a4ecd851bef7a1a5c3457a8",
+      "zip_entries": 13,
+      "path_safety": "PASS",
+      "secret_marker_scan": "PASS",
+      "host_path_scan": "PASS",
+      "manifest": {
+        "files": 12,
+        "status": "PASS"
+      },
+      "nested_tar_safety": "PASS",
+      "command_status": "PASS",
+      "parity": {
+        "documents": 400,
+        "datasets": {
+          "nq": 200,
+          "msmarco": 200
+        },
+        "candidate_records": 6800,
+        "method_document_outputs": 3600,
+        "primary_contrasts": 12,
+        "table5_hardcase_cells": 4,
+        "bootstrap_draws": 100000,
+        "checks": [
+          "coverage",
+          "document_rows",
+          "aggregate_cells",
+          "primary_12_contrasts",
+          "table5_hardcases"
+        ]
+      }
+    },
+    "ICISC_2026_replay_delivery_local_rc.zip": {
+      "sha256": "0ab02e85ea02a1b0b350382503ade6a1e5106f95f876177e6f6502fa0fdf8f51",
+      "zip_entries": 17,
+      "path_safety": "PASS",
+      "secret_marker_scan": "PASS",
+      "host_path_scan": "PASS",
+      "outer_manifest": {
+        "files": 16,
+        "status": "PASS"
+      },
+      "additional_manifest": {
+        "files": 5,
+        "status": "PASS"
+      },
+      "nested_tar_safety": "PASS",
+      "command_status": "PASS",
+      "parity": {
+        "jobs": 9,
+        "method_rows_checked": 2480,
+        "m1_rows": 4000,
+        "t1_documents": 80
+      }
+    },
+    "ICISC_2026_new400_cpu_controls_local_replay.zip": {
+      "sha256": "30f0087c515f928dc5d1fdbf48b91b67e05fd929b8362b8ad2c5beb76d73c7ee",
+      "zip_entries": 34,
+      "path_safety": "PASS",
+      "secret_marker_scan": "PASS",
+      "host_path_scan": "PASS",
+      "source_replay_manifest": {
+        "files": 12,
+        "status": "PASS"
+      },
+      "nested_tar_safety": "PASS",
+      "documented_launcher_status": "PASS",
+      "documented_verifier_status": "PASS",
+      "parity": {
+        "documents": 400,
+        "geometry_cases": 800,
+        "m1_prediction_rows": 16000,
+        "progressive_prediction_rows": 800,
+        "contrasts": 6,
+        "failures": 0
+      },
+      "full_analysis_execution": {
+        "command": "python run_one_cpu.py",
+        "elapsed_seconds": 56.05386414495297,
+        "baseline_reconstructed_and_levenshtein_rescored": true,
+        "m1_predictions_reconstructed_and_scored": 16000,
+        "progressive_predictions_reconstructed_and_scored": 800,
+        "compute_statistics_called": true,
+        "bootstrap_draws_recomputed": 100000
+      },
+      "verifier_scope": {
+        "command": "python verify_new400_cpu_controls.py --work . --results rerun_results",
+        "bootstrap_draws_authenticated_not_rerun": 100000,
+        "levenshtein_rescoring_performed": false
+      },
+      "exact_output_comparison": {
+        "scientifically_same": true,
+        "byte_identical": [
+          "input_validation.json",
+          "m1_predictions.jsonl",
+          "contrasts.json",
+          "progress.json",
+          "per_document_metrics.jsonl",
+          "summary.csv",
+          "summary_ko.md",
+          "progressive_predictions.jsonl"
+        ],
+        "result_json_difference": [
+          "elapsed_seconds"
+        ],
+        "completion_seal_difference": [
+          "completed_utc",
+          "files_sha256/result.json",
+          "scientific_digest"
+        ],
+        "seal_digest_note": "The seal digest authenticates the entire seal, including volatile completion time and the runtime-bearing result.json hash; it therefore changes transitively without a scientific-result change."
+      }
+    }
+  },
+  "public_wrapper_quick": {
+    "command_status": "PASS",
+    "documents": 400,
+    "candidate_records": 6800,
+    "method_document_outputs": 3600,
+    "bootstrap_draws": 0,
+    "checks": [
+      "coverage",
+      "document_rows",
+      "aggregate_cells",
+      "complete_no_index_errors"
+    ],
+    "scope": "Quick wrapper validation only; no bootstrap, embedding, inversion, GPU, or model call."
+  },
+  "reference_independence_conformance": {
+    "classification": "posthoc_conformance_verification_not_new_experiment_or_prespecified_family",
+    "status": "PASS",
+    "documents": 400,
+    "candidate_records": 6800,
+    "held_fixed": [
+      "candidate content_ids",
+      "candidate local_score/fidelity",
+      "candidate order",
+      "geometry aliases",
+      "window lengths",
+      "window keys"
+    ],
+    "mutated_fields": [
+      "reference_ids",
+      "reference_ids_sha256",
+      "windows[*].content_ids",
+      "windows[*].content_ids_sha256"
+    ],
+    "mutation": "Deterministic nonsense integer sequences preserving list lengths plus nonsense digest labels.",
+    "fc_no_outputs_byte_identical": 3600,
+    "cp_outputs_identical": 1200,
+    "score_or_evaluation_called": false,
+    "gpu_or_model_called": false,
+    "exceptions": [],
+    "portable_tool": "tools/check_reference_independence.py",
+    "portable_tool_status": "PASS",
+    "portable_tool_command": "python tools/check_reference_independence.py --repository ."
+  },
+  "documented_commands": {
+    "original60": "python source_snapshot/replay_cpu.py --project-root source_snapshot --cohort input_snapshot/cohort.json --candidates input_snapshot/candidates.json --expected-predictions input_snapshot/expected_outputs/reviewer_predictions.json --protocol input_snapshot/protocol.json --output-dir replay_output --analysis-status original-final-posthoc-reviewer-controls --seed 20261030 --bootstrap-iterations 10000",
+    "full400": "python replay_new400.py",
+    "additional": "python additional_replay/replay_cpu.py additional_replay",
+    "controls_launch": "python run_one_cpu.py",
+    "controls_verify": "python verify_new400_cpu_controls.py --work . --results rerun_results",
+    "public_wrapper_quick": "python replay/new400/replay.py --bundle replay/releases/ICISC_2026_replay_delivery_full_local_rc.zip --quick"
+  },
+  "documentation_note": {
+    "severity": "informational",
+    "description": "The immutable archive-internal READMEs and manifests retain historical local-candidate/not-uploaded wording. Those fields describe artifact state at freeze time, not current GitHub availability. The additional-delivery README's statement that the original60 bundle is not included is true for that archive; the portable original60 bundle is now published separately. No frozen archive was modified."
+  },
+  "limitations": [
+    "Replays use frozen cached token candidates and do not rerun embedding or inversion.",
+    "The public wrapper --quick check intentionally performs zero bootstrap draws.",
+    "The reference-independence check is a post-hoc assembly-boundary conformance verification, not a new experiment or prespecified inferential family."
+  ],
+  "evidence_directory": ".omx/work/icisc-post-submission-replay-20261104"
+}

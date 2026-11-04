@@ -1,0 +1,115 @@
+{
+  "status": "COMPLETED_POSTHOC_OUTER_BOUND_ANALYSIS",
+  "estimand": "Fidelity minus fixed-owner exact source matches over original multiplicity-two positions",
+  "bound_type": "conservative outer bounds relaxing within-view optimal-path dependence; not joint extrema or CI",
+  "input_hashes": {
+    "results/stage6c_final_validation/stage6c_overlap_final_cohort.json": "357fc5457f107373479179ae9bb90715c1a44bc7811fc6d89a2b9443a96a1e2d",
+    "results/stage6c_final_validation/stage6c_strong_top1_cache.json": "5eb23be26b774a40fa38257c86e3f1f3e46f99e1bba5ba97e800149d5429f035",
+    "results/claim_b_20260915/analysis/boundaries.jsonl": "ae91ae9c42498996ce4620a6e858606b22b79fe7b504b313e37c9247abb1c367",
+    "results/claim_b_20260915/analysis/view_mapping_ambiguity.jsonl": "c775a8d21ebccac64629891e1d78c6f8716c87083abd0e01ecb682f30b7509fb",
+    "results/claim_b_20260915/tools/boundary_core.py": "72a13ca83d18b64173ff1a430450d7d0d335d7300807524daa4fc30c6c78f54e",
+    "src/overlap_poc/diagnostics.py": "16671984d794d61ba1e42e0993678810eed6ba30b543097f902c812e2ff7e252",
+    "results/claim_b_closeout_20260916/protocols/mapping_outer_bounds.md": "6e3ba98a460d40a0e9a250267acfb88bbbfa29319152764d0514e5b849050c91",
+    "results/claim_b_closeout_20260916/tools/run_mapping_bounds.py": "61f811554dad5fba0401b1c8bfb374df902709552b82009c435da927d3a21d84",
+    "results/claim_b_closeout_20260916/tools/mapping_bounds.py": "99f756912f443a33126999f63f6fd1d99889f2ded8db88c7a154751fcb4e17b4"
+  },
+  "documents": 60,
+  "views": 480,
+  "boundaries": 420,
+  "coverage_position_counts": {
+    "1": 1800,
+    "2": 6000,
+    "3": 360
+  },
+  "canonical_and_all_optimal_flags_recomputed_and_equal": true,
+  "retained_boundary_fields_recomputed_and_equal": true,
+  "checked_boundary_fields": [
+    "a",
+    "boundary_index",
+    "boundary_success",
+    "conditional_failure",
+    "delta_f",
+    "delta_q",
+    "document_id",
+    "f_L",
+    "f_R",
+    "left_view_index",
+    "mapping_ambiguous_position_counts_L_R",
+    "n",
+    "no_discriminating_positions",
+    "owner",
+    "q_L",
+    "q_R",
+    "quality_delta_conservative_envelope",
+    "quality_tie",
+    "regret",
+    "right_view_index",
+    "s",
+    "score_tie",
+    "source_positions",
+    "span_id",
+    "u",
+    "unavoidable_loss",
+    "v",
+    "z"
+  ],
+  "score_rule": "right only if right > left + 1e-12; otherwise left",
+  "ambiguity": {
+    "count_unit": "view-reference-position pairs; each pair may have false and true correctness",
+    "view_reference_pairs": 55,
+    "unique_passage_source_positions": 55,
+    "distinct_views": 22,
+    "distinct_passages": 18,
+    "view_reference_pairs_by_multiplicity": {
+      "1": 6,
+      "2": 47,
+      "3": 2
+    },
+    "unique_passage_positions_by_multiplicity": {
+      "1": 6,
+      "2": 47,
+      "3": 2
+    }
+  },
+  "contrasts": {
+    "left": {
+      "deterministic_difference": 187,
+      "lower": 161,
+      "upper": 194,
+      "denominator_m2": 6000,
+      "deterministic_recovery_difference": 0.031166666666666665,
+      "recovery_difference_outer_bounds": [
+        0.026833333333333334,
+        0.03233333333333333
+      ],
+      "variables_before_removing_zero_coefficients": 7914,
+      "cancelled_variables": 4086,
+      "active_variables": 3828,
+      "active_ambiguous_variables": 33
+    },
+    "right": {
+      "deterministic_difference": 136,
+      "lower": 126,
+      "upper": 140,
+      "denominator_m2": 6000,
+      "deterministic_recovery_difference": 0.02266666666666667,
+      "recovery_difference_outer_bounds": [
+        0.021,
+        0.023333333333333334
+      ],
+      "variables_before_removing_zero_coefficients": 10086,
+      "cancelled_variables": 1914,
+      "active_variables": 8172,
+      "active_ambiguous_variables": 14
+    }
+  },
+  "mapping_scope": "one minimum-unit-edit path per retained view, shared across both methods and all its boundaries",
+  "aggregate_sign_positive_over_minimum_edit_mapping_scenarios": {
+    "left": true,
+    "right": true
+  },
+  "nonlinear_joint_ranges": "NOT_COMPUTED: boundary success, conditional position success, unavoidable loss, regret",
+  "exact_linear_joint_extrema": "NOT_COMPUTED: relaxed lower bounds answer the aggregate sign question if positive",
+  "population_inference": "NONE; no bootstrap, permutation test, or independent dataset",
+  "pipeline_execution": "fixed outputs only; no model, tokenizer, embedding, or assembly execution"
+}

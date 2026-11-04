@@ -1,0 +1,128 @@
+{
+  "schema": "icisc-post-submission-training-provenance-audit-v1",
+  "audit_date_utc": "2026-11-04",
+  "status": "PASS_WITH_MINOR_PROVENANCE_METADATA_LIMITS",
+  "public_commit": "e361250b997e8cab2398241a7b821cc6b0b4c3ca",
+  "findings": [
+    {
+      "severity": "LOW",
+      "id": "PUBLIC_ADDITIONAL_REPLAY_STALE_STATUS_METADATA",
+      "summary": "The public additional-replay archive covers and passes all nine x6/x7/x9 jobs, but embedded metadata still labels it LOCAL_RELEASE_CANDIDATE with published/uploaded false.",
+      "families": [
+        "additional_20261031_x6_x7_x9c_suite"
+      ],
+      "public_archive": "replay/releases/ICISC_2026_replay_delivery_local_rc.zip",
+      "replay_status": "PASS",
+      "jobs": 9,
+      "method_rows_checked": 2480,
+      "m1_rows": 4000,
+      "t1_documents": 80,
+      "reported_locations": [
+        "camera-ready-v21-20261104/revision_sections/followup.tex:77",
+        "camera-ready-v21-20261104/reviewerappendix.tex:51"
+      ],
+      "supporting_nonpaper_or_pilot_only": [
+        "older_fixed_subset_correction_budget_c10_c20_c50",
+        "gb10_resource_and_cpu_gpu_probes",
+        "minilm_feasibility_timing_pilot"
+      ]
+    },
+    {
+      "severity": "LOW",
+      "id": "GB10_IDENTITY_AUTHOR_CONFIRMED",
+      "summary": "Original DGX Spark GB10 identity is author-confirmed rather than independently named by retained timing artifacts; v21 makes no normalized hardware speed claim."
+    },
+    {
+      "severity": "INFO",
+      "id": "PUBLIC_TRANSFORMATIONS_VERIFIED",
+      "summary": "Public numerical artifacts match retained sources after declared CRLF normalization and absolute-path redaction; current400 JSON is semantically identical."
+    }
+  ],
+  "training_exclusions": {
+    "audit_scope": {
+      "public_nq_dpr_train_shards_inspected": 4,
+      "public_nq_dpr_train_shards_total": 7,
+      "dev_shards_inspected": 2,
+      "dev_shards_total": 2,
+      "historical_checkpoint_training_membership": "UNKNOWN",
+      "training_disjointness_established": false
+    },
+    "current400": {
+      "baseline_documents": 400,
+      "train_only": {
+        "excluded_nq_parents": 8,
+        "retained_nq": 192,
+        "retained_msmarco": 200,
+        "retained_total": 392,
+        "retained_candidates": 6664,
+        "same_mask_all_methods_and_geometries": true
+      },
+      "train_plus_dev_union": {
+        "excluded_nq_parents": 12,
+        "retained_nq": 188,
+        "retained_msmarco": 200,
+        "retained_total": 388,
+        "retained_candidates": 6596,
+        "same_mask_all_methods_and_geometries": true
+      },
+      "combined_family_size": 24,
+      "contrasts_per_mask": 12,
+      "bootstrap_draws": 100000,
+      "seed": 20261104
+    },
+    "original60": {
+      "observed_train_matched_parents": 4,
+      "retained_documents": 56,
+      "all_stored_methods_reaggregated": true
+    }
+  },
+  "main400_completion": {
+    "status": "COMPLETE",
+    "documents": 400,
+    "aggregate_rows": 18,
+    "candidates": 6800,
+    "failures": 0,
+    "scientific_digest": "6858d645647df14030bcad2252cf42e91ef35ef259e579de229eb6dd9fd03737",
+    "sealed_aggregate_sha256": "9b99f12c8d8679cdaff10790c1811d094a223193888e3f27d35145a7a194ad91",
+    "sealed_evaluation_sha256": "62b0836fb613294fa27020d9b44c943c1feba927c60fb61cebddc01d950ca31f",
+    "sealed_per_document_sha256": "a4f3e43a5d74a5742dc0bf4fbda5d68110f4a25b0a7fd19881ac4585a06ba820"
+  },
+  "hardware": {
+    "rtx5090": {
+      "nodes": 2,
+      "records_per_node": 3400,
+      "total_records": 6800,
+      "concurrent_generation_span_seconds": 46150.0,
+      "summed_per_record_seconds": 90265.9506453867,
+      "supported_by_operational_records": true
+    },
+    "original_gb10": {
+      "identity_evidence": "AUTHOR_CONFIRMED_WITH_COMPATIBLE_ARTIFACT_CONTEXT",
+      "normalized_speed_comparison_claimed": false
+    },
+    "h100": {
+      "quality_result_completed_or_incorporated": false,
+      "shared_h100_compute_used_for_cpu_controls": false
+    }
+  },
+  "dispositions": {
+    "original60": "COMPLETED_PUBLIC",
+    "new400_c50": "COMPLETED_PUBLIC",
+    "same400_cpu_controls": "COMPLETED_PUBLIC",
+    "training_exclusions": "COMPLETED_BOUNDED_POSTHOC_PUBLIC",
+    "g30_diagnostic": "COMPLETED_POSTHOC_PUBLIC_SUMMARY",
+    "older_fixed_subset_correction_budget_c10_c20_c50": "COMPLETED_LOCAL_NONPAPER_SUPPORTING_DIAGNOSTIC_DISTINCT_FROM_FRESH_X9C",
+    "additional_20261031_x6_x7_x9c_suite": "COMPLETED_SCIENTIFICALLY_REPORTED_PUBLIC_REPLAY_PASS_STALE_ARCHIVE_STATUS_METADATA",
+    "minilm_feasibility_pilot": "COMPLETED_PILOT_NOT_QUALITY_GENERALIZATION",
+    "cross_encoder_raw_v2": "ABANDONED_STOPPED_INCOMPLETE",
+    "h100_c1": "NO_COMPLETED_RESULT"
+  },
+  "reproducibility_boundary": {
+    "aggregate_verification": true,
+    "cached_token_replay_for_released_families": true,
+    "fresh_inversion_reproduction": false,
+    "historical_training_disjointness": false,
+    "cross_encoder_generality": false,
+    "all_completed_local_families_public": false
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schema": "icisc-camera-ready-release-status-v1",
+  "paper_version": 21,
+  "status": "PUBLIC",
+  "artifacts_verified_at_commit": "e361250b997e8cab2398241a7b821cc6b0b4c3ca",
+  "publication_metadata_note": "Internal local_rc filenames and historical uploaded:false fields record prepublication validation state. These outer release records describe current public availability. Frozen archives are not repacked to change historical metadata.",
+  "scope": [
+    "original60 cached assembly and evaluation",
+    "400-span follow-up cached assembly and primary statistics",
+    "additional sensitivities and controls",
+    "known-public-input exclusion sensitivity records",
+    "v21 manuscript and source"
+  ],
+  "not_established": [
+    "fresh inversion rerun",
+    "historical checkpoint-training disjointness",
+    "another validated encoder-inverter quality baseline",
+    "performance on all filter rejects",
+    "equal-compute causal overlap benefit"
+  ],
+  "artifacts": [
+    {
+      "path": "paper/ICISC_2026_paper_52_camera_ready_v21.pdf",
+      "bytes": 595508,
+      "sha256": "cc9d3c62995c666cdbaba5c9e2cfb462391f27d804be7fee65ec64affd4327e6"
+    },
+    {
+      "path": "paper/ICISC_2026_paper_52_camera_ready_v21_source.zip",
+      "bytes": 209178,
+      "sha256": "8fe219d4c22e2b52383794354dfc1b40ff634027ff3b5fe941579b7074b12030"
+    },
+    {
+      "path": "replay/releases/ICISC_2026_original60_cached_replay.zip",
+      "bytes": 707146,
+      "sha256": "64d65ee5e6a8470b99366af431bf7d4dce2300c67bb46952945f389e5b958eaf"
+    },
+    {
+      "path": "replay/releases/ICISC_2026_replay_delivery_full_local_rc.zip",
+      "bytes": 2453417,
+      "sha256": "c0eacc2345966cae76eb97f808c404fcf906aadd4a4ecd851bef7a1a5c3457a8"
+    },
+    {
+      "path": "replay/releases/ICISC_2026_replay_delivery_local_rc.zip",
+      "bytes": 7552300,
+      "sha256": "0ab02e85ea02a1b0b350382503ade6a1e5106f95f876177e6f6502fa0fdf8f51"
+    },
+    {
+      "path": "replay/releases/ICISC_2026_new400_cpu_controls_local_replay.zip",
+      "bytes": 4471501,
+      "sha256": "30f0087c515f928dc5d1fdbf48b91b67e05fd929b8362b8ad2c5beb76d73c7ee"
+    }
+  ]
+}

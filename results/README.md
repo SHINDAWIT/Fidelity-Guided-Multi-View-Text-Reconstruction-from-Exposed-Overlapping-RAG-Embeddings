@@ -1,27 +1,23 @@
-# 공개 결과
+# Camera-ready result records
 
-## 새 400구간 확인 실험
+[Current manuscript](../paper/ICISC_2026_paper_52_camera_ready_v21.pdf) · [Replay archives](../replay/releases/README.md) · [Reproduction guide](../docs/REPRODUCIBILITY.md)
 
-[icisc2026_revision_v10/](icisc2026_revision_v10/)에는 NQ200/MS MARCO200 source151 실험의 공개 가능한 결과를 정리합니다.
+## Frozen 400-passage follow-up
 
-- aggregate cells: G15/G20/NO의 token recovery, edit, exact-span 결과
-- paired contrasts: 사전 지정 12개 비교와 보정 confidence intervals
-- runtime: RTX 5090 queue별 record, failure, wall time, telemetry
-- G30 diagnostic: 동일 vector/call 수의 별도 post-hoc two-contrast family
-- feedback status: 공개 가능한 범위에서 정리한 반영·잔여 검증 상태
+[icisc2026_revision_v10/](icisc2026_revision_v10/) contains the frozen NQ200/MS MARCO200 results: 18 corpus/geometry/method aggregate cells, twelve primary contrasts, four both-imperfect cells, runtime summaries, and a post-hoc G30 diagnostic. The directory name is historical; these same primary results are used in v21.
 
-새 결과는 후보 6,800개와 method-document 출력 3,600개를 포함하며 generation failure는 0건입니다. FC–F의 주 복원율은 NQ G15/G20 98.19%/96.98%, MS MARCO G15/G20 86.69%/84.21%입니다.
+The study completed 6,800 unique candidates and 3,600 FC/NO method–passage outputs with no generation failures. Full sequence replay uses the public cached-token ZIP in `replay/releases/`; it does not rerun inversion.
 
-세부 sequence payload는 저장소에 재배포하지 않습니다. [replay 안내](../replay/new400/README.md)는 공개 evaluator·설정·기대 집계와 별도 local full bundle 입력 절차를 구분합니다. 로컬 full bundle replay는 assembly와 등록 분석의 parity를 확인하며 inversion을 다시 실행하지 않습니다.
+## Additional controls and public-input exclusions
 
-## 역사적 60구간 결과
+[icisc2026_camera_ready/](icisc2026_camera_ready/README.md) contains the same400 progressive/score-reassignment controls and separate known-public-input exclusion sensitivities. Train-only excludes eight NQ parents (192 NQ + 200 MS MARCO = 392); train+dev excludes twelve (188 + 200 = 388). The primary analysis retains 400. Exact public-input matches do not establish the historical checkpoint's complete training membership.
 
-[summary.json](summary.json)과 [summary.csv](summary.csv)는 기존 NQ60의 FC–L/FC–F/CP–L/CP–F 정수 집계입니다. 분모는 60×136=8,160 reference positions입니다.
+## Original NQ60
 
-```bash
-python3 tools/verify_summary.py
-```
+[summary.json](summary.json) and [summary.csv](summary.csv) retain the original FC–L/FC–F/CP–L/CP–F aggregate counts over 60 × 136 = 8,160 reference positions. `python3 tools/verify_summary.py` checks arithmetic, CSV consistency, the retained submitted-paper checksum, and source snapshot hashes. The separately released original60 archive supports cached replay of nine stored policies/controls; it does not rerun inversion.
 
-위 명령은 역사적 집계의 산술·CSV·파일 일관성을 검사합니다. 새 400구간 결과나 원시 출력의 재채점 명령은 아닙니다.
+The original60 and follow-up400 cohorts are distinct and are never pooled to increase independent sample size. Different diagnostic mappings and statistics must be interpreted using their stated definitions.
 
-두 연구는 서로 다른 cohort와 분석 family이므로 합산하지 않습니다. 조건과 한계는 [실험 안내](../docs/EXPERIMENTS.md)에 있습니다.
+## Original-study appendix records
+
+[original_supporting_records/](original_supporting_records/README.md) publishes the retained pre-freeze perfect-input result (Table 14), traceback extrema (Table 9), and mapping outer bounds (Table 16). These are numerical/provenance records; generic replay success is not a claim that all table-specific generators were executed.

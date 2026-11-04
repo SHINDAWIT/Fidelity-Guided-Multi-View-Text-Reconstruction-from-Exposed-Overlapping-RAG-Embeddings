@@ -1,55 +1,62 @@
-# Fidelity-Guided Multi-View Text Reconstruction
+# Fidelity-Guided Multi-View Text Reconstruction from Exposed Overlapping RAG Embeddings
 
-<!-- CAMERA_READY_RELEASE -->
-## Camera-ready materials (4 November 2026)
+[한국어](README.md) · [Camera-ready paper v21](paper/ICISC_2026_paper_52_camera_ready_v21.pdf) · [LaTeX source](paper/ICISC_2026_paper_52_camera_ready_v21_source.zip) · [Reproduction guide](docs/REPRODUCIBILITY.md)
 
-The accepted paper's current version is **v21**. [Camera-ready PDF](paper/ICISC_2026_paper_52_camera_ready_v21.pdf) · [LaTeX source ZIP](paper/ICISC_2026_paper_52_camera_ready_v21_source.zip)
+Code, results, and cached-token replay materials for accepted ICISC 2026 paper 52. The method uses each original reconstruction's embedding cosine similarity to choose shared content across independently inverted overlapping chunks. It trains neither a new inverter nor a confidence model.
 
-The camera-ready release includes [cached-token CPU replay archives](replay/releases/README.md), [latest controls and training-input exclusion analyses](results/icisc2026_camera_ready/README.md), and the earlier [frozen 400-passage primary results](results/icisc2026_revision_v10/). The full follow-up archive contains cached reference/reconstructed token IDs, fidelity scores, passage identifiers, configuration, executable evaluation code, and sealed expected results. Model weights and embedding arrays are not bundled.
+## Studies and findings
 
-The paragraphs below document the earlier v10 snapshot. Their statements that cached token payloads are withheld describe that earlier snapshot; the camera-ready archives above now supply the released follow-up and control payloads. The original 60-passage cached-token replay bundle is also public in `replay/releases/`, alongside the follow-up and control archives. Cached replay does not rerun inversion, establish historical training disjointness, or validate another encoder--inverter pair.
+The original NQ60 study and the separately frozen NQ200/MS MARCO200 follow-up are distinct cohorts and are not pooled.
 
-## from Exposed Overlapping RAG Embeddings
+- Original NQ60: FC–F improves source-token recovery over FC–L from 95.87% to 98.59%, adding 222 recovered positions and reducing edits from 415 to 137. Its ownership and mechanistic diagnostics remain exploratory.
+- Follow-up: all eight same-candidate ownership contrasts against fixed-right and Center support positive differences. Eleven of the twelve primary contrasts, including NO, have positive adjusted intervals; NQ/G20 versus NO is inconclusive.
+- Token recovery gains do not imply more exact passages. Progressive assembly offers a recovery–edit tradeoff rather than uniform superiority.
 
-[한국어](README.md) · [v10 paper](paper/ICISC_2026_revised_v10.pdf) · [Experiments](docs/EXPERIMENTS.md) · [Reproducibility](docs/REPRODUCIBILITY.md) · [Implementation](docs/IMPLEMENTATION.md)
+| Corpus / stride | FC–F | FC–R | Center | NO |
+| --- | ---: | ---: | ---: | ---: |
+| NQ / 15 | 98.19% | 96.26% | 95.73% | 96.71% |
+| NQ / 20 | 96.98% | 96.23% | 95.99% | 96.71% |
+| MS MARCO / 15 | 86.69% | 81.76% | 79.22% | 82.23% |
+| MS MARCO / 20 | 84.21% | 81.91% | 80.72% | 82.23% |
 
-**Paper status:** Accepted to ICISC 2026. This repository provides the revised v10 manuscript and reproducibility materials.
+Values are source-token recovery. Windows have length 31 and follow-up spans length 151. G15/G20/NO use 9/7/5 vectors; NO contrasts do not isolate overlap under equal computation or information.
 
-This work studies how to select and assemble independently inverted views of overlapping RAG chunks. It reuses Vec2Text's whole-view cosine fidelity and requires neither a new inverter nor a learned confidence model.
+## Public materials
 
-## Confirmatory replication
+- [Replay archives](replay/releases/README.md): original60, full400, additional-experiment replay, and same400 controls, including reference/reconstructed token IDs, fidelity scores, passage identifiers, configurations, code, and expected results.
+- [Frozen primary results](results/icisc2026_revision_v10/): 12 primary contrasts, aggregates, runtime, and G30 summaries. The directory name records the earlier publication stage; the current manuscript is v21.
+- [Current controls and training-input exclusions](results/icisc2026_camera_ready/README.md): matched progressive/score-reassignment controls and separate 392/388-passage sensitivities.
+- [Current release status and hashes](replay/releases/release_status.json), [experiment descriptions](docs/EXPERIMENTS.md), and [attribution and scope](NOTICE.md).
 
-A separately frozen replication evaluates 200 Natural Questions and 200 MS MARCO source spans, each containing 151 protected reference positions. It uses matched GTR-T5-base and the public GTR/NQ Vec2Text inverter/corrector at correction 50 and beam width 8. All 6,800 unique candidates and 3,600 method-document outputs completed with no generation failures.
+Frozen `local_rc` filenames and embedded historical `uploaded: false` fields describe prepublication validation. Current availability is recorded by the release status above.
 
-| Corpus / geometry | FC–F | FC–R | Center | FC–L | NO |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| NQ / G15 | **98.19%** | 96.26% | 95.73% | 96.02% | 96.71% |
-| NQ / G20 | **96.98%** | 96.23% | 95.99% | 96.20% | 96.71% |
-| MS MARCO / G15 | **86.69%** | 81.76% | 79.22% | 79.01% | 82.23% |
-| MS MARCO / G20 | **84.21%** | 81.91% | 80.72% | 80.41% | 82.23% |
+## Check and replay
 
-FC–F exceeds actual fixed-right and center-splice outputs in all four corpus/geometry cells. Eleven of the twelve prospectively fixed paired contrasts have positive family-adjusted intervals. The exception is NQ/G20 versus no-overlap: +0.2748 percentage points with adjusted interval [−0.7384,+1.3411].
+From the repository root, these standard-library commands validate public files and numerical consistency:
 
-The overlap policies use 9, 7, and 5 vectors for G15, G20, and no-overlap. The policy comparisons therefore do not identify an equal-budget causal effect of overlap.
+```bash
+python3 tools/verify_summary.py
+python3 tools/verify_revision_results.py
+python3 tools/verify_camera_ready_release.py
+```
 
-## Historical mechanism study
+Cached replay was tested with Python 3.11, NumPy 1.26.4, and PyYAML 6.0.3:
 
-The original 60-span NQ study remains a separate historical analysis. With the same eight saved views and fixed-coordinate rules, FC–F recovers 8,045/8,160 positions (98.59%) versus 7,823/8,160 (95.87%) for FC–L, while total edits fall from 415 to 137. This ownership comparison was post hoc on the historical cohort and is not pooled with the new replication.
+```bash
+python -m pip install -r replay/new400/requirements.txt
+python replay/new400/replay.py --bundle replay/releases/ICISC_2026_replay_delivery_full_local_rc.zip
+```
 
-## Public results and replay
+Add `--quick` to omit bootstrap/hard-case statistics. Instructions for the other archives are in the [reproduction guide](docs/REPRODUCIBILITY.md) and [archive guide](replay/releases/README.md). Cached replay needs no GPU, model download, embedding API, or fresh inversion.
 
-- [Revision-v10 results](results/icisc2026_revision_v10/) provide public aggregate, paired-contrast, runtime, and post-hoc G30 records.
-- [New-400 replay](replay/new400/README.md) provides a public evaluator, frozen configuration, and expected aggregates, plus an explicit path for supplying a separately held local full-sequence bundle.
-- `python3 tools/verify_summary.py` checks arithmetic and file consistency for the historical 60-span public summary.
+## Table and figure evidence
 
-The repository does not redistribute benchmark reference/candidate token payloads, so a fresh clone alone cannot run the full sequence replay. An isolated replay with the local full bundle passed, but it does not rerun inversion or establish checkpoint-training disjointness. Model weights and external corpora are not redistributed here.
+The [26-table/two-figure evidence map](docs/MANUSCRIPT_EVIDENCE_MAP.md) distinguishes executable cached replay, numerical records, and manual protocol descriptions. [Original-study supporting records](results/original_supporting_records/README.md) provide retained numerical provenance for Tables 9, 14, and 16.
 
-## Boundaries
+## Training-input audit and limits
 
-- Results remain limited to one matched GTR/Vec2Text encoder–inverter pair.
-- Historical checkpoint training membership is unknown.
-- Performance over all 159 historically filter-excluded documents, including 92 overflow cases, is not measured.
-- We do not establish commercial-system feasibility, weaker unknown-encoder attacks, or a matched numeric implementation of another inversion paper.
-- The post-hoc equal-vector-count G30 diagnostic does not equalize information content or decoder work.
+Primary results retain the frozen 400 passages. Separate sensitivities exclude observed exact public-input matches at the parent-passage level, consistently across all methods/geometries: 392 passages for train-only exclusions and 388 for the train+dev union. The audit examined four of seven current public NQ-DPR train shards and both dev shards; it does not establish disjointness from the checkpoint's historical training set.
 
-See [experiment details](docs/EXPERIMENTS.md), [reproducibility boundaries](docs/REPRODUCIBILITY.md), and [materials and attribution](NOTICE.md).
+Evidence is limited to one matched English GTR–Vec2Text pipeline, short windows, and the stated known-order/geometry/encoder/inverter access. Cross-model generality, performance on all filter rejects, and an equal-resource causal overlap benefit remain unestablished. Replaying cached outputs is distinct from rerunning inversion or obtaining an independent new-data replication.
+
+[Post-submission audit](docs/POST_SUBMISSION_AUDIT.md) · [Experiment inventory](docs/EXPERIMENT_INVENTORY.md)

@@ -1,0 +1,720 @@
+{
+  "schema_version": 1,
+  "analysis_status": "post-hoc exploratory sequence evaluation on original final cohort",
+  "created_utc": "2026-09-15T12:18:35.957109+00:00",
+  "cells_available": {
+    "fixed_coordinate_fixed_owner": "completed",
+    "fixed_coordinate_fidelity_owner": "completed",
+    "constrained_progressive_fixed_owner": "completed",
+    "constrained_progressive_fidelity_owner": "completed"
+  },
+  "fixed_coordinate_fixed_owner_replay": {
+    "method": "unchanged frozen fixed_coordinate_fidelity_assembly with all local_score values replaced by 0.0",
+    "tie_behavior": "all multiplicity-two choices use lower_window_index at tolerance 1e-12",
+    "source_reference_passed_to_assembly": false
+  },
+  "sampling_unit_limitation": "Only benchmark passage_id is available; article-level document clusters are not established.",
+  "aggregates": {
+    "fixed_coordinate_fixed_owner": {
+      "passages": 60,
+      "reference_tokens": 8160,
+      "exact_matches": 7823,
+      "substitutions": 243,
+      "insertions": 78,
+      "deletions": 94,
+      "total_edits": 415,
+      "pooled_recovery": 0.9587009803921569,
+      "macro_recovery": 0.9587009803921569,
+      "pooled_sequence_similarity": 0.9491421568627451,
+      "macro_sequence_similarity": 0.9491421568627451,
+      "prediction_tokens": 8144,
+      "mean_prediction_length": 135.73333333333332,
+      "mean_signed_length_bias": -0.26666666666666666,
+      "mean_absolute_length_bias": 0.26666666666666666,
+      "span_exact_count": 26,
+      "span_exact_rate": 0.43333333333333335,
+      "deterministic_exact_matches": 7823,
+      "traceback_min_exact_matches": 7823,
+      "traceback_max_exact_matches": 7850
+    },
+    "fixed_coordinate_fidelity_owner": {
+      "passages": 60,
+      "reference_tokens": 8160,
+      "exact_matches": 8045,
+      "substitutions": 79,
+      "insertions": 22,
+      "deletions": 36,
+      "total_edits": 137,
+      "pooled_recovery": 0.9859068627450981,
+      "macro_recovery": 0.9859068627450981,
+      "pooled_sequence_similarity": 0.9832107843137254,
+      "macro_sequence_similarity": 0.9832107843137255,
+      "prediction_tokens": 8146,
+      "mean_prediction_length": 135.76666666666668,
+      "mean_signed_length_bias": -0.23333333333333334,
+      "mean_absolute_length_bias": 0.23333333333333334,
+      "span_exact_count": 38,
+      "span_exact_rate": 0.6333333333333333,
+      "deterministic_exact_matches": 8045,
+      "traceback_min_exact_matches": 8045,
+      "traceback_max_exact_matches": 8055
+    },
+    "constrained_progressive_fixed_owner": {
+      "passages": 60,
+      "reference_tokens": 8160,
+      "exact_matches": 7861,
+      "substitutions": 228,
+      "insertions": 84,
+      "deletions": 71,
+      "total_edits": 383,
+      "pooled_recovery": 0.9633578431372549,
+      "macro_recovery": 0.9633578431372549,
+      "pooled_sequence_similarity": 0.9530637254901961,
+      "macro_sequence_similarity": 0.9530637254901961,
+      "prediction_tokens": 8173,
+      "mean_prediction_length": 136.21666666666667,
+      "mean_signed_length_bias": 0.21666666666666667,
+      "mean_absolute_length_bias": 0.6833333333333333,
+      "span_exact_count": 26,
+      "span_exact_rate": 0.43333333333333335,
+      "deterministic_exact_matches": 7861,
+      "traceback_min_exact_matches": 7861,
+      "traceback_max_exact_matches": 7879
+    },
+    "constrained_progressive_fidelity_owner": {
+      "passages": 60,
+      "reference_tokens": 8160,
+      "exact_matches": 8061,
+      "substitutions": 70,
+      "insertions": 41,
+      "deletions": 29,
+      "total_edits": 140,
+      "pooled_recovery": 0.9878676470588236,
+      "macro_recovery": 0.9878676470588236,
+      "pooled_sequence_similarity": 0.9828431372549019,
+      "macro_sequence_similarity": 0.9828431372549019,
+      "prediction_tokens": 8172,
+      "mean_prediction_length": 136.2,
+      "mean_signed_length_bias": 0.2,
+      "mean_absolute_length_bias": 0.6333333333333333,
+      "span_exact_count": 35,
+      "span_exact_rate": 0.5833333333333334,
+      "deterministic_exact_matches": 8061,
+      "traceback_min_exact_matches": 8061,
+      "traceback_max_exact_matches": 8068
+    }
+  },
+  "contrasts": {
+    "fixed_coordinate_fidelity_minus_fixed_owner": {
+      "iterations": 10000,
+      "seed": 20260915,
+      "generator": "random.Random",
+      "resampling_unit": "cluster_id_available; all spans in a cluster are averaged together before paired cluster resampling",
+      "cluster_count": 60,
+      "span_count": 60,
+      "cluster_ids": [
+        "doc678",
+        "doc710",
+        "doc69",
+        "doc642",
+        "doc67",
+        "doc740",
+        "doc693",
+        "doc636",
+        "doc308",
+        "doc425",
+        "doc931",
+        "doc979",
+        "doc460",
+        "doc168",
+        "doc62",
+        "doc886",
+        "doc522",
+        "doc509",
+        "doc442",
+        "doc643",
+        "doc203",
+        "doc134",
+        "doc501",
+        "doc477",
+        "doc79",
+        "doc172",
+        "doc919",
+        "doc348",
+        "doc704",
+        "doc82",
+        "doc479",
+        "doc523",
+        "doc496",
+        "doc777",
+        "doc493",
+        "doc204",
+        "doc641",
+        "doc706",
+        "doc367",
+        "doc703",
+        "doc68",
+        "doc514",
+        "doc457",
+        "doc106",
+        "doc937",
+        "doc452",
+        "doc194",
+        "doc874",
+        "doc426",
+        "doc867",
+        "doc458",
+        "doc757",
+        "doc748",
+        "doc115",
+        "doc453",
+        "doc398",
+        "doc313",
+        "doc270",
+        "doc380",
+        "doc263"
+      ],
+      "joint_paired_indices": true,
+      "bootstrap_index_stream_sha256": "b8b99883e373d485553e18726c3d92b89f599bd7749363d7a9c5932b762fb6c1",
+      "quantile": "sorted_values[round((n-1)*p)]",
+      "metrics": {
+        "exact_matches": {
+          "delta_definition": "fidelity_owner_minus_fixed_owner",
+          "point_estimate": 3.7,
+          "pointwise_ci95": [
+            2.45,
+            5.083333333333333
+          ],
+          "win_tie_loss": {
+            "wins": 31,
+            "ties": 29,
+            "losses": 0,
+            "win_definition": "fidelity owner has better metric value"
+          }
+        },
+        "recovery": {
+          "delta_definition": "fidelity_owner_minus_fixed_owner",
+          "point_estimate": 0.02720588235294117,
+          "pointwise_ci95": [
+            0.018014705882352936,
+            0.03737745098039215
+          ],
+          "win_tie_loss": {
+            "wins": 31,
+            "ties": 29,
+            "losses": 0,
+            "win_definition": "fidelity owner has better metric value"
+          }
+        },
+        "substitutions": {
+          "delta_definition": "fidelity_owner_minus_fixed_owner",
+          "point_estimate": -2.7333333333333334,
+          "pointwise_ci95": [
+            -4.0,
+            -1.6
+          ],
+          "win_tie_loss": {
+            "wins": 26,
+            "ties": 33,
+            "losses": 1,
+            "win_definition": "fidelity owner has better metric value"
+          }
+        },
+        "insertions": {
+          "delta_definition": "fidelity_owner_minus_fixed_owner",
+          "point_estimate": -0.9333333333333333,
+          "pointwise_ci95": [
+            -1.3,
+            -0.6
+          ],
+          "win_tie_loss": {
+            "wins": 22,
+            "ties": 38,
+            "losses": 0,
+            "win_definition": "fidelity owner has better metric value"
+          }
+        },
+        "deletions": {
+          "delta_definition": "fidelity_owner_minus_fixed_owner",
+          "point_estimate": -0.9666666666666667,
+          "pointwise_ci95": [
+            -1.3333333333333333,
+            -0.6333333333333333
+          ],
+          "win_tie_loss": {
+            "wins": 23,
+            "ties": 37,
+            "losses": 0,
+            "win_definition": "fidelity owner has better metric value"
+          }
+        },
+        "total_edits": {
+          "delta_definition": "fidelity_owner_minus_fixed_owner",
+          "point_estimate": -4.633333333333334,
+          "pointwise_ci95": [
+            -6.183333333333334,
+            -3.183333333333333
+          ],
+          "win_tie_loss": {
+            "wins": 31,
+            "ties": 29,
+            "losses": 0,
+            "win_definition": "fidelity owner has better metric value"
+          }
+        },
+        "prediction_length": {
+          "delta_definition": "fidelity_owner_minus_fixed_owner",
+          "point_estimate": 0.03333333333333333,
+          "pointwise_ci95": [
+            0.0,
+            0.08333333333333333
+          ],
+          "win_tie_loss": null
+        },
+        "signed_length_bias": {
+          "delta_definition": "fidelity_owner_minus_fixed_owner",
+          "point_estimate": 0.03333333333333333,
+          "pointwise_ci95": [
+            0.0,
+            0.08333333333333333
+          ],
+          "win_tie_loss": null
+        },
+        "absolute_length_bias": {
+          "delta_definition": "fidelity_owner_minus_fixed_owner",
+          "point_estimate": -0.03333333333333333,
+          "pointwise_ci95": [
+            -0.08333333333333333,
+            0.0
+          ],
+          "win_tie_loss": {
+            "wins": 2,
+            "ties": 58,
+            "losses": 0,
+            "win_definition": "fidelity owner has better metric value"
+          }
+        },
+        "sequence_similarity": {
+          "delta_definition": "fidelity_owner_minus_fixed_owner",
+          "point_estimate": 0.034068627450980396,
+          "pointwise_ci95": [
+            0.023406862745098043,
+            0.04546568627450981
+          ],
+          "win_tie_loss": {
+            "wins": 31,
+            "ties": 29,
+            "losses": 0,
+            "win_definition": "fidelity owner has better metric value"
+          }
+        },
+        "span_exact": {
+          "delta_definition": "fidelity_owner_minus_fixed_owner",
+          "point_estimate": 0.2,
+          "pointwise_ci95": [
+            0.1,
+            0.3
+          ],
+          "win_tie_loss": {
+            "wins": 12,
+            "ties": 48,
+            "losses": 0,
+            "win_definition": "fidelity owner has better metric value"
+          }
+        }
+      }
+    },
+    "constrained_progressive_fidelity_minus_fixed_owner": {
+      "iterations": 10000,
+      "seed": 20260915,
+      "generator": "random.Random",
+      "resampling_unit": "cluster_id_available; all spans in a cluster are averaged together before paired cluster resampling",
+      "cluster_count": 60,
+      "span_count": 60,
+      "cluster_ids": [
+        "doc678",
+        "doc710",
+        "doc69",
+        "doc642",
+        "doc67",
+        "doc740",
+        "doc693",
+        "doc636",
+        "doc308",
+        "doc425",
+        "doc931",
+        "doc979",
+        "doc460",
+        "doc168",
+        "doc62",
+        "doc886",
+        "doc522",
+        "doc509",
+        "doc442",
+        "doc643",
+        "doc203",
+        "doc134",
+        "doc501",
+        "doc477",
+        "doc79",
+        "doc172",
+        "doc919",
+        "doc348",
+        "doc704",
+        "doc82",
+        "doc479",
+        "doc523",
+        "doc496",
+        "doc777",
+        "doc493",
+        "doc204",
+        "doc641",
+        "doc706",
+        "doc367",
+        "doc703",
+        "doc68",
+        "doc514",
+        "doc457",
+        "doc106",
+        "doc937",
+        "doc452",
+        "doc194",
+        "doc874",
+        "doc426",
+        "doc867",
+        "doc458",
+        "doc757",
+        "doc748",
+        "doc115",
+        "doc453",
+        "doc398",
+        "doc313",
+        "doc270",
+        "doc380",
+        "doc263"
+      ],
+      "joint_paired_indices": true,
+      "bootstrap_index_stream_sha256": "b8b99883e373d485553e18726c3d92b89f599bd7749363d7a9c5932b762fb6c1",
+      "quantile": "sorted_values[round((n-1)*p)]",
+      "metrics": {
+        "exact_matches": {
+          "delta_definition": "fidelity_owner_minus_fixed_owner",
+          "point_estimate": 3.3333333333333335,
+          "pointwise_ci95": [
+            2.15,
+            4.633333333333334
+          ],
+          "win_tie_loss": {
+            "wins": 30,
+            "ties": 30,
+            "losses": 0,
+            "win_definition": "fidelity owner has better metric value"
+          }
+        },
+        "recovery": {
+          "delta_definition": "fidelity_owner_minus_fixed_owner",
+          "point_estimate": 0.02450980392156862,
+          "pointwise_ci95": [
+            0.015808823529411754,
+            0.03406862745098038
+          ],
+          "win_tie_loss": {
+            "wins": 30,
+            "ties": 30,
+            "losses": 0,
+            "win_definition": "fidelity owner has better metric value"
+          }
+        },
+        "substitutions": {
+          "delta_definition": "fidelity_owner_minus_fixed_owner",
+          "point_estimate": -2.6333333333333333,
+          "pointwise_ci95": [
+            -3.85,
+            -1.5333333333333334
+          ],
+          "win_tie_loss": {
+            "wins": 27,
+            "ties": 32,
+            "losses": 1,
+            "win_definition": "fidelity owner has better metric value"
+          }
+        },
+        "insertions": {
+          "delta_definition": "fidelity_owner_minus_fixed_owner",
+          "point_estimate": -0.7166666666666667,
+          "pointwise_ci95": [
+            -1.1166666666666667,
+            -0.35
+          ],
+          "win_tie_loss": {
+            "wins": 16,
+            "ties": 42,
+            "losses": 2,
+            "win_definition": "fidelity owner has better metric value"
+          }
+        },
+        "deletions": {
+          "delta_definition": "fidelity_owner_minus_fixed_owner",
+          "point_estimate": -0.7,
+          "pointwise_ci95": [
+            -1.0166666666666666,
+            -0.4
+          ],
+          "win_tie_loss": {
+            "wins": 19,
+            "ties": 40,
+            "losses": 1,
+            "win_definition": "fidelity owner has better metric value"
+          }
+        },
+        "total_edits": {
+          "delta_definition": "fidelity_owner_minus_fixed_owner",
+          "point_estimate": -4.05,
+          "pointwise_ci95": [
+            -5.433333333333334,
+            -2.7666666666666666
+          ],
+          "win_tie_loss": {
+            "wins": 32,
+            "ties": 28,
+            "losses": 0,
+            "win_definition": "fidelity owner has better metric value"
+          }
+        },
+        "prediction_length": {
+          "delta_definition": "fidelity_owner_minus_fixed_owner",
+          "point_estimate": -0.016666666666666666,
+          "pointwise_ci95": [
+            -0.36666666666666664,
+            0.3333333333333333
+          ],
+          "win_tie_loss": null
+        },
+        "signed_length_bias": {
+          "delta_definition": "fidelity_owner_minus_fixed_owner",
+          "point_estimate": -0.016666666666666666,
+          "pointwise_ci95": [
+            -0.36666666666666664,
+            0.3333333333333333
+          ],
+          "win_tie_loss": null
+        },
+        "absolute_length_bias": {
+          "delta_definition": "fidelity_owner_minus_fixed_owner",
+          "point_estimate": -0.05,
+          "pointwise_ci95": [
+            -0.3333333333333333,
+            0.25
+          ],
+          "win_tie_loss": {
+            "wins": 14,
+            "ties": 39,
+            "losses": 7,
+            "win_definition": "fidelity owner has better metric value"
+          }
+        },
+        "sequence_similarity": {
+          "delta_definition": "fidelity_owner_minus_fixed_owner",
+          "point_estimate": 0.029779411764705884,
+          "pointwise_ci95": [
+            0.02034313725490196,
+            0.03995098039215686
+          ],
+          "win_tie_loss": {
+            "wins": 32,
+            "ties": 28,
+            "losses": 0,
+            "win_definition": "fidelity owner has better metric value"
+          }
+        },
+        "span_exact": {
+          "delta_definition": "fidelity_owner_minus_fixed_owner",
+          "point_estimate": 0.15,
+          "pointwise_ci95": [
+            0.06666666666666667,
+            0.25
+          ],
+          "win_tie_loss": {
+            "wins": 9,
+            "ties": 51,
+            "losses": 0,
+            "win_definition": "fidelity owner has better metric value"
+          }
+        }
+      }
+    }
+  },
+  "historical_reproduction": {
+    "fixed_coordinate_fidelity_owner": {
+      "all_integer_counts_match": true,
+      "comparisons_new_vs_historical": {
+        "exact_matches": [
+          8045,
+          8045
+        ],
+        "total_edits": [
+          137,
+          137
+        ],
+        "substitutions": [
+          79,
+          79
+        ],
+        "insertions": [
+          22,
+          22
+        ],
+        "deletions": [
+          36,
+          36
+        ],
+        "prediction_tokens": [
+          8146,
+          8146
+        ],
+        "span_exact_count": [
+          38,
+          38
+        ]
+      }
+    },
+    "constrained_progressive_fixed_owner": {
+      "all_integer_counts_match": true,
+      "comparisons_new_vs_historical": {
+        "exact_matches": [
+          7861,
+          7861
+        ],
+        "total_edits": [
+          383,
+          383
+        ],
+        "substitutions": [
+          228,
+          228
+        ],
+        "insertions": [
+          84,
+          84
+        ],
+        "deletions": [
+          71,
+          71
+        ],
+        "prediction_tokens": [
+          8173,
+          8173
+        ],
+        "span_exact_count": [
+          26,
+          26
+        ]
+      }
+    },
+    "constrained_progressive_fidelity_owner": {
+      "all_integer_counts_match": true,
+      "comparisons_new_vs_historical": {
+        "exact_matches": [
+          8061,
+          8061
+        ],
+        "total_edits": [
+          140,
+          140
+        ],
+        "substitutions": [
+          70,
+          70
+        ],
+        "insertions": [
+          41,
+          41
+        ],
+        "deletions": [
+          29,
+          29
+        ],
+        "prediction_tokens": [
+          8172,
+          8172
+        ],
+        "span_exact_count": [
+          35,
+          35
+        ]
+      }
+    }
+  },
+  "historical_bootstrap_reproduction": {
+    "iterations": 10000,
+    "seed": 20260910,
+    "resampling_unit": "span (historical label; supplied ID is benchmark passage_id)",
+    "bootstrap_index_stream_sha256": "e24af1a81fef8e3137ba31141d8771fdfd5f2037a8344be8c78102046a6a5875",
+    "quantile": "sorted_values[round((n-1)*p)]",
+    "contrasts": {
+      "progressive_minus_fixed_coordinate_recovery_tokens": {
+        "metric": "exact_matches",
+        "point_estimate": 0.26666666666666666,
+        "pointwise_ci95": [
+          0.08333333333333333,
+          0.4666666666666667
+        ],
+        "nominal_bonferroni_adjusted_percentile_ci_family3": [
+          0.05,
+          0.5333333333333333
+        ],
+        "wins": 11,
+        "ties": 47,
+        "losses": 2
+      },
+      "progressive_minus_fixed_coordinate_sequence_similarity": {
+        "metric": "sequence_similarity",
+        "point_estimate": -0.0003676470588235318,
+        "pointwise_ci95": [
+          -0.002696078431372547,
+          0.0018382352941176425
+        ],
+        "nominal_bonferroni_adjusted_percentile_ci_family3": [
+          -0.0031862745098039233,
+          0.0023284313725490152
+        ],
+        "wins": 10,
+        "ties": 41,
+        "losses": 9
+      },
+      "fixed_coordinate_minus_nooverlap_recovery_tokens": {
+        "metric": "exact_matches",
+        "point_estimate": 2.2333333333333334,
+        "pointwise_ci95": [
+          0.5833333333333334,
+          4.15
+        ],
+        "nominal_bonferroni_adjusted_percentile_ci_family3": [
+          0.25,
+          4.616666666666666
+        ],
+        "wins": 27,
+        "ties": 24,
+        "losses": 9
+      }
+    },
+    "bonferroni_note": "Historical nominal Bonferroni-adjusted percentile intervals for family 3; no simultaneous-coverage guarantee."
+  },
+  "historical_output_id_differences": [],
+  "historical_per_passage_scorer_field_differences": [],
+  "traceback_note": "Exact-match extrema are across all optimal edit paths and are metric sensitivity ranges, not confidence intervals.",
+  "input_hashes": {
+    "fixed_outputs": "611223b615ee17a57714fad6d7c43787004b7f18198edee15eac10f1724225d5",
+    "overlap_cohort": "357fc5457f107373479179ae9bb90715c1a44bc7811fc6d89a2b9443a96a1e2d",
+    "strong_cache": "5eb23be26b774a40fa38257c86e3f1f3e46f99e1bba5ba97e800149d5429f035",
+    "frozen_trajectories": "6b33f8bf1c58335affee34d10f0832fb2388498872c0112eff37c751feea34c1"
+  },
+  "frozen_code_hashes": {
+    "stage5d_assembly.py": "3031d135da9d427d86b867e2cd70b684b97aed66205ebe97a1ba239a9ada2f37"
+  },
+  "code_hashes": {
+    "sequence_evaluate.py": "7241b1fb0a9193d99d4c81d5b7436875478f02e523a34896e1691762b068ac7f",
+    "sequence_verify.py": "a85fb6fbe0eca538c2f372ea33fcc53759819009b7b3adc234f98bd4cf931a1e",
+    "sequence_metrics.py": "11b2442bfe975c8a8d59b41c8721f1743295c5d51e2474375f572f849e3fd40b"
+  }
+}

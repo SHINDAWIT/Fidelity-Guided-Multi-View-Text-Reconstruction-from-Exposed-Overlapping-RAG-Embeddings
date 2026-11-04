@@ -1,0 +1,31 @@
+{
+  "schema": "icisc-camera-ready-provenance-transformations-v1",
+  "status": "VERIFIED",
+  "scope": "Twelve published camera-ready analysis records; numerical content and identifiers are unchanged.",
+  "transformations": {
+    "byte_identical": "No transformation; retained and published SHA-256 values are identical.",
+    "crlf_to_lf": "Line endings normalized from CRLF to LF; parsed CSV cells are unchanged.",
+    "json_formatting": "Canonical compact JSON was pretty-printed; parsed JSON values are unchanged.",
+    "path_redaction": "Absolute report-only host paths were replaced by retained-local-artifact:<basename>; numerical values, source IDs, and confidence intervals are unchanged."
+  },
+  "files": [
+    {"path":"new400_cpu_controls.csv","retained_bytes":583,"retained_sha256":"8947aa777a8f3ed57ce65d0824fad35f84554950b25d3189e07afd3b3187afe3","published_bytes":576,"published_sha256":"aafc3fc4c08c9b06e3ccd5bafb6094ce7dbd4f67c2b82465d362c389228be88d","applied":["crlf_to_lf"]},
+    {"path":"new400_cpu_controls.json","retained_bytes":14875,"retained_sha256":"9554eb19258bb2ea8cd2176b2c10975d47c31153e73194f2beb88e1fd4914cbe","published_bytes":14875,"published_sha256":"9554eb19258bb2ea8cd2176b2c10975d47c31153e73194f2beb88e1fd4914cbe","applied":["byte_identical"]},
+    {"path":"new400_cpu_controls_protocol.json","retained_bytes":7953,"retained_sha256":"617f5153c2dd1ad71ae0c7808321dcc4bf38de74813b76984b490db4a054d762","published_bytes":7953,"published_sha256":"617f5153c2dd1ad71ae0c7808321dcc4bf38de74813b76984b490db4a054d762","applied":["byte_identical"]},
+    {"path":"new400_cpu_controls_replay_validation.json","retained_bytes":799,"retained_sha256":"5a0b0db3a3c86befdeba28bd69186c1f63c756b491f67d4b8f4b6c85c0abe4b3","published_bytes":799,"published_sha256":"5a0b0db3a3c86befdeba28bd69186c1f63c756b491f67d4b8f4b6c85c0abe4b3","applied":["byte_identical"]},
+    {"path":"training_data_direct_match_verification.json","retained_bytes":2284,"retained_sha256":"f291608b63b798f58d1b3dc5447d9539fd94fe7506c36a4d3f05734a03faec61","published_bytes":2284,"published_sha256":"f291608b63b798f58d1b3dc5447d9539fd94fe7506c36a4d3f05734a03faec61","applied":["byte_identical"]},
+    {"path":"training_overlap_current400_aggregate.csv","retained_bytes":10422,"retained_sha256":"abe69f19c2292527e8dbcc08e229eddd3c4a4cd91cd59be89cde952ba70ec12e","published_bytes":10385,"published_sha256":"aa1c09318efd32b5988703313b756ecf8cb69e5011d52eb9c536d6e5e8b3bb32","applied":["crlf_to_lf"]},
+    {"path":"training_overlap_current400_family24.csv","retained_bytes":4435,"retained_sha256":"469c2ad8c9b91432952cb1a6b6e75492dfdb81f57b1a05e7f1c235e5c10bd367","published_bytes":4410,"published_sha256":"4901ea43e8995843ea8c9d975e63022932ad963efb9a20e27f4828043fbe6faf","applied":["crlf_to_lf"]},
+    {"path":"training_overlap_current400_results.json","retained_bytes":54750,"retained_sha256":"58f6c328966834e576f6591ab10dc514948ab3ef7761081e3681b5e494bbf549","published_bytes":85501,"published_sha256":"728104598ada291e60beaab5afcd1e351ce6018594699db87c7fd982fb644f60","applied":["json_formatting"]},
+    {"path":"training_overlap_historical_aggregates.csv","retained_bytes":14636,"retained_sha256":"b3f74851c2118cdbf1781c5df7f624bd488ef30ac7691c74be60b3088d591504","published_bytes":14529,"published_sha256":"7e4e7ba7779360e875ad769aec7c40adf96aad385d3f5b84131a771b611504ec","applied":["crlf_to_lf"]},
+    {"path":"training_overlap_historical_registry.csv","retained_bytes":8502,"retained_sha256":"dac78e70ac3f9758e416418858186448c24e11cddda280b5be482bc2e65df5cd","published_bytes":7225,"published_sha256":"ddfb4ec3bb3185645b4ca83a90699ac933d4ff75a97680f232955ae7d09199fb","applied":["path_redaction","crlf_to_lf"]},
+    {"path":"training_overlap_historical_registry.json","retained_bytes":12782,"retained_sha256":"ca24d0359bbbf6acd4d8b2ef9a8a70e310167aceb729b6928bf518dddf18f997","published_bytes":11518,"published_sha256":"9af2f3ea1b099f02a86337abba8bc024641c49057a89d139cb36c6bc5763a375","applied":["path_redaction"]},
+    {"path":"training_overlap_historical_results.json","retained_bytes":80046,"retained_sha256":"841dbac878abed5a380454b359c9a328a8c85b84f32959ac35b4761ebf49eb4b","published_bytes":77367,"published_sha256":"8b5f5b651ef29f1b2889822e32fc3b014ddd6ae2c90e7080062d938beacd9fc2","applied":["path_redaction"]}
+  ],
+  "verification": {
+    "current400_json_semantic_equality": true,
+    "csv_parsed_cells_unchanged": true,
+    "historical_non_path_json_values_unchanged": true,
+    "numeric_content_unchanged": true
+  }
+}

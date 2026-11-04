@@ -1,0 +1,124 @@
+{
+  "schema": "icisc-post-submission-final-audit-v1",
+  "status": "CACHED_REPLAY_AND_PUBLICATION_CHECKS_PASS_WITH_DOCUMENTED_LIMITS",
+  "verified_utc": "2026-11-04T15:20:17.912375+00:00",
+  "audited_artifact_commit": "e361250b997e8cab2398241a7b821cc6b0b4c3ca",
+  "paper_version": 21,
+  "paper_pdf_sha256": "cc9d3c62995c666cdbaba5c9e2cfb462391f27d804be7fee65ec64affd4327e6",
+  "paper_source_zip_sha256": "8fe219d4c22e2b52383794354dfc1b40ff634027ff3b5fe941579b7074b12030",
+  "frozen_paper_and_archives_changed_by_post_submission_audit": false,
+  "high_severity_scientific_contradictions_found": 0,
+  "public_source_rebuild": {
+    "status": "PASS",
+    "verified_utc": "2026-11-04T15:01:33.886204+00:00",
+    "commit": "e361250b997e8cab2398241a7b821cc6b0b4c3ca",
+    "anonymous_public_downloads": true,
+    "source_sha256": "8fe219d4c22e2b52383794354dfc1b40ff634027ff3b5fe941579b7074b12030",
+    "published_pdf_sha256": "cc9d3c62995c666cdbaba5c9e2cfb462391f27d804be7fee65ec64affd4327e6",
+    "archive_safe_paths": true,
+    "internal_sha256_manifest": true,
+    "clean_make_all": true,
+    "published_rebuilt_layout_text_identical": true,
+    "all_fonts_embedded": true,
+    "main_pages": 20,
+    "total_pages": 38,
+    "gpu_used": false,
+    "compiler_log": "build.log",
+    "font_report": "fonts.txt",
+    "scope": "Public source ZIP clean-build reproduces identical PDF text/layout. Binary PDF timestamps may differ."
+  },
+  "cached_replay": {
+    "original60": {
+      "status": "PASS",
+      "documents": 60,
+      "methods": 9,
+      "method_rows": 540,
+      "score_fields": 11,
+      "exact_evaluator_files": 6,
+      "bootstrap_draws": 10000
+    },
+    "main400": {
+      "status": "PASS",
+      "documents": 400,
+      "candidate_records": 6800,
+      "method_document_outputs": 3600,
+      "primary_contrasts": 12,
+      "hardcase_cells": 4,
+      "bootstrap_draws": 100000
+    },
+    "additional": {
+      "status": "PASS",
+      "jobs": 9,
+      "method_rows": 2480,
+      "m1_rows": 4000,
+      "t1_documents": 80,
+      "scope": "includes x6/x7/x9; no missing duplicate bundle"
+    },
+    "same400_controls": {
+      "status": "PASS",
+      "m1_outputs": 16000,
+      "progressive_outputs": 800,
+      "contrasts": 6,
+      "bootstrap_draws_recomputed": 100000,
+      "full_analysis_elapsed_seconds": 56.05386414495297,
+      "scientific_output_files_exact": 8,
+      "volatile_metadata_differences": [
+        "elapsed_seconds",
+        "completion UTC",
+        "digests containing volatile report fields"
+      ]
+    }
+  },
+  "training_exclusion_replay": {
+    "status": "PASS",
+    "primary_documents": 400,
+    "train_only_documents": 392,
+    "train_plus_dev_documents": 388,
+    "aggregate_cells": 36,
+    "contrasts": 24,
+    "bootstrap_draws": 100000,
+    "seed": 20261104,
+    "scope": "filter and resample released stored metrics; not a fresh membership scan",
+    "training_disjointness_established": false
+  },
+  "reference_independence_conformance": {
+    "status": "PASS",
+    "documents": 400,
+    "fc_no_outputs_unchanged": 3600,
+    "cp_outputs_unchanged": 1200,
+    "new_experiment_or_inferential_family": false,
+    "scope": "post-hoc mutation of reference/source fields while fixing candidate IDs, fidelity, order and geometry"
+  },
+  "table_figure_coverage": {
+    "items": 28,
+    "tables": 26,
+    "figures": 2,
+    "classes": {
+      "M": 4,
+      "P": 11,
+      "R": 9,
+      "N": 4
+    },
+    "legend": {
+      "R": "specified table outputs/statistics recomputed from released cached inputs or stored metrics",
+      "P": "released ingredients or partial replay; no complete table/figure-specific generator run",
+      "N": "published canonical numerical/provenance record without turnkey table-specific regeneration",
+      "M": "manual protocol or schematic information"
+    }
+  },
+  "repairs": [
+    "Removed contradictory current-versus-v10 public-payload statements from repository guides.",
+    "Added immutable release status, full manifest/archive/link checker and evidence map.",
+    "Published exact retained numerical provenance for pre-freeze Table14, traceback Table9 and mapping Table16.",
+    "Added portable 392/388 filtering/resampling command and twelve-file transformation provenance.",
+    "Documented source-ZIP README duplicated phrase without modifying frozen PDF or ZIP."
+  ],
+  "unresolved_limits": [
+    "No fresh GPU embedding/inversion rerun.",
+    "Historical checkpoint-training disjointness remains unknown; train audit covers four of seven current NQ-DPR train shards and both dev shards.",
+    "Not every numerical appendix table or figure has a turnkey generator; see per-item evidence map.",
+    "Cross-encoder/inverter quality validation, all filter rejects and equal-compute causal overlap benefit remain unestablished.",
+    "Original GB10 model identity is author-confirmed, not independently established by retained timing artifacts.",
+    "Actual EasyChair-submitted PDF identity and separate final camera-ready page cap are not established from the retained local/public artifacts."
+  ]
+}

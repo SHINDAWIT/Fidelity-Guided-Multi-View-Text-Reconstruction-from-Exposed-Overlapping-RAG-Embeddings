@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "verified_utc": "2026-11-04T15:01:33.886204+00:00",
+  "commit": "e361250b997e8cab2398241a7b821cc6b0b4c3ca",
+  "anonymous_public_downloads": true,
+  "source_sha256": "8fe219d4c22e2b52383794354dfc1b40ff634027ff3b5fe941579b7074b12030",
+  "published_pdf_sha256": "cc9d3c62995c666cdbaba5c9e2cfb462391f27d804be7fee65ec64affd4327e6",
+  "archive_safe_paths": true,
+  "internal_sha256_manifest": true,
+  "clean_make_all": true,
+  "published_rebuilt_layout_text_identical": true,
+  "all_fonts_embedded": true,
+  "main_pages": 20,
+  "total_pages": 38,
+  "gpu_used": false,
+  "compiler_log": "build.log",
+  "font_report": "fonts.txt",
+  "scope": "Public source ZIP clean-build reproduces identical PDF text/layout. Binary PDF timestamps may differ."
+}
