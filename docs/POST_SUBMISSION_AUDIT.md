@@ -15,7 +15,7 @@ The artifact baseline is commit `e361250b997e8cab2398241a7b821cc6b0b4c3ca`, came
 | Training-input sensitivities | Fixed primary400 retained; separate 392/388 masks; 36 aggregate cells and all 24 interval cells recomputed from published stored metrics. |
 | Reference-independence | Mutating source/reference fields with candidates, fidelity, order and geometry fixed leaves 3,600 FC/NO and 1,200 CP outputs unchanged. Post-hoc conformance check, not a new study/family. |
 | Public source ZIP | Anonymous download, SHA-256/internal manifest and clean build pass; text/layout identical to v21, main20/total38, all fonts embedded. |
-| Table/figure inventory | All 26 tables/two figures mapped: R9 executable specified replay, P11 partial/cache support, N4 numerical records, M4 manual protocol/schematics. |
+| Table/figure inventory | All 26 tables/two figures mapped: R8 executable specified replay, P12 partial/cache support, N4 numerical records, M4 manual protocol/schematics. |
 
 ## Repairs
 
@@ -33,3 +33,5 @@ Machine-readable records: [integrated audit](audit/2026-11-04/final_audit.json),
 Training membership is a bounded exact-public-input audit (four of seven current NQ-DPR train shards, both dev shards); historical checkpoint-training disjointness is unknown. All primary/exclusion cohorts and inferential families remain separate. Token recovery is distinct from exact passage recovery, and unfavorable CP/low-correction results remain reported. No completed H100 quality result or validated second encoder–inverter baseline is inferred from planning or timing probes. Original GB10 identity is author-confirmed.
 
 Some appendix records and figures do not have a released turnkey generator; see the evidence map. Fresh inversion, historical training disjointness, complete filter-reject coverage, equal-compute overlap causality, and cross-model generality remain outside the proven scope. The actual EasyChair-uploaded file identity and a separately issued final page cap cannot be certified from these retained artifacts.
+
+Table 4 is conservatively classified partial: six displayed FC/matched-CP policies are replayed, while the separate historical CP–L row is corroborated by retained aggregate records. Equal CP–L/CP–P–L aggregate counts alone do not establish a legacy sequence-policy replay.

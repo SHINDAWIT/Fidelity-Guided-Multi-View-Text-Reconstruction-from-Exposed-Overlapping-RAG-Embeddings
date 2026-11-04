@@ -90,13 +90,13 @@
     },
     {
       "path": "docs/MANUSCRIPT_EVIDENCE_MAP.md",
-      "bytes": 8377,
-      "sha256": "67fe53884f659e79ebe36449e81e558c79cf06d6bfa8ebd18f17001dbb321754"
+      "bytes": 8526,
+      "sha256": "af19dc6e008135979a63866773769af706c9768b86f2c8958ded6d1a65add90d"
     },
     {
       "path": "docs/POST_SUBMISSION_AUDIT.md",
-      "bytes": 4184,
-      "sha256": "a79a86a391f3d0f5253729ff9808ff43c0b0abaae9f11ca254877fbd2c05f132"
+      "bytes": 4467,
+      "sha256": "c7265bcc7660e78cba2acce06ea8aefd62b7adfa8e8f5484cfb16f0a7b52b48f"
     },
     {
       "path": "docs/PROJECT_SUMMARY.ko.md",
@@ -115,8 +115,8 @@
     },
     {
       "path": "docs/audit/2026-11-04/final_audit.json",
-      "bytes": 5071,
-      "sha256": "2f174b083443706c951ea61cbe24201b5292db4327c7d4080285be0dafb68331"
+      "bytes": 5285,
+      "sha256": "4d73dc5219399ae088f1df9ea0e1a29d3bdf0ce1cd76a4d6fe229a4d7c70a3b8"
     },
     {
       "path": "docs/audit/2026-11-04/public_source_build.json",

@@ -95,8 +95,8 @@
     "figures": 2,
     "classes": {
       "M": 4,
-      "P": 11,
-      "R": 9,
+      "P": 12,
+      "R": 8,
       "N": 4
     },
     "legend": {
@@ -111,7 +111,8 @@
     "Added immutable release status, full manifest/archive/link checker and evidence map.",
     "Published exact retained numerical provenance for pre-freeze Table14, traceback Table9 and mapping Table16.",
     "Added portable 392/388 filtering/resampling command and twelve-file transformation provenance.",
-    "Documented source-ZIP README duplicated phrase without modifying frozen PDF or ZIP."
+    "Documented source-ZIP README duplicated phrase without modifying frozen PDF or ZIP.",
+    "Evidence-map Table4 is classified partial: six displayed policies are replayed, while the distinct historical CP-L row is corroborated numerically, not independently regenerated as a legacy sequence policy."
   ],
   "unresolved_limits": [
     "No fresh GPU embedding/inversion rerun.",
