@@ -23,13 +23,13 @@
   "artifacts": [
     {
       "path": "paper/ICISC_2026_paper_52_camera_ready_v22.pdf",
-      "bytes": 666586,
-      "sha256": "898810080f7bcda7e611a96f769d60b210dbb51040a1bfe00dffb6c776aff586"
+      "bytes": 668405,
+      "sha256": "215bacb2ec550ab71ae5d251ae2073cc0d6a69dc6863bfbe5806c1854e78690f"
     },
     {
       "path": "paper/ICISC_2026_paper_52_camera_ready_v22_source.zip",
-      "bytes": 125109,
-      "sha256": "ee4af15b583ef43d0df1013af136c6943d7e591283a3cf6696828467f81effa4"
+      "bytes": 125383,
+      "sha256": "2b4f0f4d7568bd90b9d7e1447f496660d73f7714b7083bd9cbff9f896eaa9828"
     },
     {
       "path": "paper/ICISC_2026_paper_52_supplementary_appendices_v22.pdf",
