@@ -1,6 +1,6 @@
 # Attribution and publication scope
 
-The current manuscript is accepted ICISC 2026 paper 52, camera-ready **v21**, in `paper/`. The repository includes selected implementation snapshots, frozen results/configurations, original60 and full400 cached-token replay, additional experiments and controls, and known-public-input exclusion sensitivities. Current archive identities are in `replay/releases/release_status.json`.
+The current manuscript is accepted ICISC 2026 paper 52, Springer LNCS camera-ready **v22** (20-page proceedings paper plus standalone companion Supplementary Appendices A–D; historical combined **v21** is retained intact), in `paper/`. The repository includes selected implementation snapshots, frozen results/configurations, original60 and full400 cached-token replay, additional experiments and controls, and known-public-input exclusion sensitivities. Current archive identities are in `replay/releases/release_status.json`.
 
 Reference and reconstructed token IDs are included in the replay artifacts for reproducibility. Original full corpora, model weights, checkpoints, embedding arrays, credentials, private service settings, billing records, and reviewer correspondence are not bundled. Dataset-derived arrays are not a grant of additional rights to upstream data.
 

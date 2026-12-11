@@ -1,7 +1,7 @@
 {
   "schema": "icisc-publication-manifest-v4",
-  "date": "2026-11-04",
-  "scope": "Frozen v21 manuscript, original60/main400/additional cached replay, training-input exclusions, post-submission publication-integrity tools and audit documentation. Cached replay does not rerun inversion.",
+  "date": "2026-12-11",
+  "scope": "v22 20-page Springer LNCS manuscript + standalone Supplementary Appendices A-D (retaining immutable v21), original60/main400/additional cached replay, training-input exclusions, post-submission publication-integrity tools and audit documentation. Cached replay does not rerun inversion.",
   "files": [
     {
       "path": ".gitignore",
@@ -10,18 +10,18 @@
     },
     {
       "path": "NOTICE.md",
-      "bytes": 1779,
-      "sha256": "6d88f2d55d8a1213abfd7fe53d8fe219b56cbf6228fb8a8a646b078a7b25df70"
+      "bytes": 1926,
+      "sha256": "e4aae307b2474d464902c6f9481b40ed5201519b3e992dc4a0055deefbfd6d7f"
     },
     {
       "path": "README.en.md",
-      "bytes": 4937,
-      "sha256": "7cc96f255706afa36549561f4148abf60976999745c9a034de18cee2bdf727cc"
+      "bytes": 5507,
+      "sha256": "f7089a5b0c489ade676848a618b797a6545acfe43419da1c42e84610b45151b1"
     },
     {
       "path": "README.md",
-      "bytes": 5174,
-      "sha256": "9606d7f734cd80fc69f3e0d50458f7b8991be51ea0e1944b103f3b15ae69b348"
+      "bytes": 5616,
+      "sha256": "6fe7f68553da7d56a6c98de061cbe699e8c0fd82ffd5f3eae1d150e8613ebcc7"
     },
     {
       "path": "SOURCE_MANIFEST.json",
@@ -90,8 +90,8 @@
     },
     {
       "path": "docs/MANUSCRIPT_EVIDENCE_MAP.md",
-      "bytes": 8526,
-      "sha256": "af19dc6e008135979a63866773769af706c9768b86f2c8958ded6d1a65add90d"
+      "bytes": 9635,
+      "sha256": "f4498e2fe51f30dd25ada5ee9c0d31bf11e2243acf608b7aee1980bb4c67b114"
     },
     {
       "path": "docs/POST_SUBMISSION_AUDIT.md",
@@ -105,8 +105,8 @@
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
-      "bytes": 6833,
-      "sha256": "262aa793755ec842a9501b8f455e2dbb0c4ec73ef6c0a496d63e2a696887563b"
+      "bytes": 7389,
+      "sha256": "c4a55cb715687f6a244884a8b6024f50419435924c9a55b4a66fa69c28c217e9"
     },
     {
       "path": "docs/audit/2026-11-04/cached_replay_audit.json",
@@ -147,6 +147,26 @@
       "path": "paper/ICISC_2026_paper_52_camera_ready_v21_source.zip",
       "bytes": 209178,
       "sha256": "8fe219d4c22e2b52383794354dfc1b40ff634027ff3b5fe941579b7074b12030"
+    },
+    {
+      "path": "paper/ICISC_2026_paper_52_camera_ready_v22.pdf",
+      "bytes": 666586,
+      "sha256": "898810080f7bcda7e611a96f769d60b210dbb51040a1bfe00dffb6c776aff586"
+    },
+    {
+      "path": "paper/ICISC_2026_paper_52_camera_ready_v22_source.zip",
+      "bytes": 125109,
+      "sha256": "ee4af15b583ef43d0df1013af136c6943d7e591283a3cf6696828467f81effa4"
+    },
+    {
+      "path": "paper/ICISC_2026_paper_52_supplementary_appendices_v22.pdf",
+      "bytes": 359056,
+      "sha256": "b1ecd8eba1936ae3ebc3f7a30eca4c2a703634fb85c8a21d13b45290daaae4df"
+    },
+    {
+      "path": "paper/ICISC_2026_paper_52_supplementary_appendices_v22_source.zip",
+      "bytes": 50502,
+      "sha256": "db80f9d65f0b2ea45a92684d05949448aa0b7f45ae71233d7a6fb0a9d617e456"
     },
     {
       "path": "paper/ICISC_2026_paper__52.pdf",
@@ -365,8 +385,8 @@
     },
     {
       "path": "replay/releases/release_status.json",
-      "bytes": 2141,
-      "sha256": "3f3888ab55b175df3223a226e4afbba6db1ece86945a5731c42cbd6367319908"
+      "bytes": 3104,
+      "sha256": "e5bf273f95031c275dc85425f2f9aafaec8f2327d72bbd27e2933635414173cf"
     },
     {
       "path": "requirements.txt",
@@ -375,8 +395,8 @@
     },
     {
       "path": "results/README.md",
-      "bytes": 2294,
-      "sha256": "cde4df76f399ff3cc066eaaaed9fb2072504cf39499e5a824bd3b147dcc12baf"
+      "bytes": 2442,
+      "sha256": "a22a0c2180070806096dea1cf04242579ae975d20e4a23466aa4fb3c4246a8ff"
     },
     {
       "path": "results/icisc2026_camera_ready/README.md",
@@ -751,7 +771,7 @@
     {
       "path": "tools/verify_camera_ready_release.py",
       "bytes": 4967,
-      "sha256": "a1abfc13cc0a58ef1e14e92e8e1eee4baf0589336cce0daf601eee390f12686e"
+      "sha256": "b28cbb6413037d126f010f5f504e95bbb34fc3848444a525e8479ca2519bcd6c"
     },
     {
       "path": "tools/verify_revision_results.py",

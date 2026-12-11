@@ -57,7 +57,7 @@ def check_manifest() -> int:
 
 def check_archives() -> tuple[int, int, int]:
     release = json.loads((ROOT / "replay/releases/release_status.json").read_text())
-    require(release["paper_version"] == 21 and release["status"] == "PUBLIC", "Wrong release")
+    require(release["paper_version"] == 22 and release["status"] == "PUBLIC", "Wrong release")
     zip_count = 0
     member_count = 0
     nested_tar_count = 0

@@ -40,9 +40,11 @@ Frozen archive names and historical candidate-status fields are provenance. They
 
 ## 3. Rebuild the manuscript
 
-The [v21 source ZIP](../paper/ICISC_2026_paper_52_camera_ready_v21_source.zip) is a separate artifact from the replay archives. Extract it into a new directory, verify `SHA256SUMS`, and run `make all` with pdfLaTeX, BibTeX, Latin Modern, AMS, booktabs, TikZ/PGF, graphicx, tabularx, url, and hyperref installed.
+The [v22 proceedings source ZIP](../paper/ICISC_2026_paper_52_camera_ready_v22_source.zip) and companion [v22 supplementary appendices source ZIP](../paper/ICISC_2026_paper_52_supplementary_appendices_v22_source.zip) are separate artifacts from the replay archives. Extract either archive into a new directory and run `make all` with pdfLaTeX, BibTeX, Latin Modern, AMS, booktabs, TikZ/PGF, graphicx, tabularx, url, and hyperref installed.
 
-The clean build yields 20 main-text pages plus marked appendices and references, 38 pages total. This uses the initial-submission counting rule as the recorded working proxy; it does not certify a separate final camera-ready page cap. The post-submission audit compared the public ZIP's clean-build PDF with public v21 and obtained identical extracted text/layout; PDF binary timestamps may differ. All fonts were embedded.
+- `ICISC_2026_paper_52_camera_ready_v22_source.zip` builds the self-contained **20-page Springer LNCS proceedings paper** (Sections 1–9, Figures 1–3, Tables 1–8, and alphabetical `splncs04` References, including both `references.bib` and `main.bbl`), matching [ICISC_2026_paper_52_camera_ready_v22.pdf](../paper/ICISC_2026_paper_52_camera_ready_v22.pdf).
+- `ICISC_2026_paper_52_supplementary_appendices_v22_source.zip` builds the standalone **17-page Supplementary Appendices A–D** (Tables 9–26), matching [ICISC_2026_paper_52_supplementary_appendices_v22.pdf](../paper/ICISC_2026_paper_52_supplementary_appendices_v22.pdf).
+- The historical combined 38-page [v21 PDF](../paper/ICISC_2026_paper_52_camera_ready_v21.pdf) and [v21 source ZIP](../paper/ICISC_2026_paper_52_camera_ready_v21_source.zip) remain preserved unchanged for provenance.
 
 ## 4. Training-input exclusion analyses
 

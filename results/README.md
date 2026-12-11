@@ -1,10 +1,10 @@
 # Camera-ready result records
 
-[Current manuscript](../paper/ICISC_2026_paper_52_camera_ready_v21.pdf) · [Replay archives](../replay/releases/README.md) · [Reproduction guide](../docs/REPRODUCIBILITY.md)
+[Current manuscript v22](../paper/ICISC_2026_paper_52_camera_ready_v22.pdf) · [Supplementary Appendices A–D](../paper/ICISC_2026_paper_52_supplementary_appendices_v22.pdf) · [Replay archives](../replay/releases/README.md) · [Reproduction guide](../docs/REPRODUCIBILITY.md)
 
 ## Frozen 400-passage follow-up
 
-[icisc2026_revision_v10/](icisc2026_revision_v10/) contains the frozen NQ200/MS MARCO200 results: 18 corpus/geometry/method aggregate cells, twelve primary contrasts, four both-imperfect cells, runtime summaries, and a post-hoc G30 diagnostic. The directory name is historical; these same primary results are used in v21.
+[icisc2026_revision_v10/](icisc2026_revision_v10/) contains the frozen 400-passage (200 BEIR/NQ and 200 BEIR/MS MARCO) results: 18 corpus/geometry/method aggregate cells, twelve primary contrasts, four both-imperfect cells, runtime summaries, and a post-hoc G30 diagnostic. The directory name is historical; these same frozen primary results are used in v21 and v22.
 
 The study completed 6,800 unique candidates and 3,600 FC/NO method–passage outputs with no generation failures. Full sequence replay uses the public cached-token ZIP in `replay/releases/`; it does not rerun inversion.
 

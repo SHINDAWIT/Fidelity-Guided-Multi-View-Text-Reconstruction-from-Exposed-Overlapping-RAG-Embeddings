@@ -1,6 +1,6 @@
 {
   "schema": "icisc-camera-ready-release-status-v1",
-  "paper_version": 21,
+  "paper_version": 22,
   "status": "PUBLIC",
   "artifacts_verified_at_commit": "e361250b997e8cab2398241a7b821cc6b0b4c3ca",
   "publication_metadata_note": "Internal local_rc filenames and historical uploaded:false fields record prepublication validation state. These outer release records describe current public availability. Frozen archives are not repacked to change historical metadata.",
@@ -9,7 +9,9 @@
     "400-span follow-up cached assembly and primary statistics",
     "additional sensitivities and controls",
     "known-public-input exclusion sensitivity records",
-    "v21 manuscript and source"
+    "v22 20-page Springer LNCS proceedings manuscript and source",
+    "v22 standalone companion supplementary appendices (Appendices A-D, Tables 9-26) and source",
+    "retained historical v21 combined manuscript and source"
   ],
   "not_established": [
     "fresh inversion rerun",
@@ -19,6 +21,26 @@
     "equal-compute causal overlap benefit"
   ],
   "artifacts": [
+    {
+      "path": "paper/ICISC_2026_paper_52_camera_ready_v22.pdf",
+      "bytes": 666586,
+      "sha256": "898810080f7bcda7e611a96f769d60b210dbb51040a1bfe00dffb6c776aff586"
+    },
+    {
+      "path": "paper/ICISC_2026_paper_52_camera_ready_v22_source.zip",
+      "bytes": 125109,
+      "sha256": "ee4af15b583ef43d0df1013af136c6943d7e591283a3cf6696828467f81effa4"
+    },
+    {
+      "path": "paper/ICISC_2026_paper_52_supplementary_appendices_v22.pdf",
+      "bytes": 359056,
+      "sha256": "b1ecd8eba1936ae3ebc3f7a30eca4c2a703634fb85c8a21d13b45290daaae4df"
+    },
+    {
+      "path": "paper/ICISC_2026_paper_52_supplementary_appendices_v22_source.zip",
+      "bytes": 50502,
+      "sha256": "db80f9d65f0b2ea45a92684d05949448aa0b7f45ae71233d7a6fb0a9d617e456"
+    },
     {
       "path": "paper/ICISC_2026_paper_52_camera_ready_v21.pdf",
       "bytes": 595508,
